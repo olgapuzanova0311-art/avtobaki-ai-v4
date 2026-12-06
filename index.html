@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АвтоБаки — ИИ-агенты продаж + дашборд Битрикс24 · демо</title>
+<style>
+:root{
+  --ink:#0b1220; --ink2:#1e293b; --mut:#64748b; --mut2:#94a3b8;
+  --line:#e6ebf4; --bg:#f4f7fd; --card:#ffffff;
+  --blue:#1a5cff; --cyan:#2fc7f7; --green:#12b76a; --amber:#f79009; --red:#f04438; --violet:#7a5cff;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px -12px rgba(16,24,40,.18);
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}
+
+.side{width:258px;flex:0 0 258px;background:linear-gradient(175deg,#0b1220 0%,#101e3a 60%,#0d1830 100%);color:#cbd5e1;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid rgba(255,255,255,.06);z-index:30}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+.logo{width:38px;height:38px;border-radius:11px;flex:0 0 38px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.5px;box-shadow:0 6px 16px -6px rgba(26,92,255,.9)}
+.brand b{color:#fff;font-size:14px;display:block;letter-spacing:-.2px}
+.brand span{font-size:14px;color:#7b8ba8}
+.navlab{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:#5f7194;margin:16px 10px 8px;font-weight:700}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;color:#b6c2d6;font-size:15px;cursor:pointer;margin-bottom:2px;transition:.15s;position:relative}
+.nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav a.on{background:linear-gradient(90deg,rgba(26,92,255,.28),rgba(47,199,247,.10));color:#fff;box-shadow:inset 0 0 0 1px rgba(47,199,247,.28)}
+.nav a.on::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--cyan)}
+.nav .ico{width:18px;text-align:center;font-size:14px;opacity:.95}
+.nav .pill{margin-left:auto;font-size:14px;font-weight:700;background:var(--red);color:#fff;border-radius:20px;padding:1px 7px}
+.nav .pill.g{background:rgba(18,183,106,.2);color:#4ade80}
+.nav .pill.b{background:rgba(47,199,247,.22);color:#7dd3fc}
+.side-foot{margin-top:22px;padding:12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.side-foot p{margin:0 0 6px;font-size:14px;color:#9fb0c9}
+.side-foot .mini{display:flex;justify-content:space-between;font-size:14px;color:#7b8ba8;margin-top:4px}
+.bar{height:5px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:4px}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:64px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 26px;position:sticky;top:0;z-index:20}
+.top h1{font-size:16px;margin:0;font-weight:700;letter-spacing:-.2px}
+.top .sub{font-size:15px;color:var(--mut)}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.chip{font-size:15px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;color:var(--mut);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(18,183,106,.18)}
+.ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7a5cff,#1a5cff);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+.wrap{padding:24px 26px 60px;max-width:1560px;width:100%}
+.page{display:none}
+.page.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card-h h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.1px}
+.card-h .tag{margin-left:auto;font-size:14px;color:var(--mut);background:#f1f5fb;border-radius:20px;padding:3px 9px}
+.card-b{padding:18px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:1.35fr 1fr}
+.g2e{grid-template-columns:1fr 1fr}
+@media(max-width:1180px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2,.g2e{grid-template-columns:1fr}}
+
+.kpi{padding:16px 18px;position:relative}
+.kpi .lab{font-size:14px;color:var(--mut);font-weight:600;display:flex;gap:6px;align-items:center}
+.kpi .val{font-size:26px;font-weight:800;letter-spacing:-1px;margin:8px 0 2px}
+.kpi .val small{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0}
+.kpi .delta{font-size:14px;font-weight:600}
+.up{color:var(--green)} .down{color:var(--red)}
+.spark{margin-top:10px;height:26px;width:100%}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid #f1f5fb;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafcff}
+.b{font-weight:600}
+.small{font-size:14px;color:var(--mut)}
+.mono{font-variant-numeric:tabular-nums}
+
+.badge{font-size:14px;font-weight:700;border-radius:7px;padding:3px 8px;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.b-green{background:rgba(18,183,106,.1);color:#077a4a}
+.b-red{background:rgba(240,68,56,.1);color:#b32318}
+.b-amber{background:rgba(247,144,9,.12);color:#a35c00}
+.b-blue{background:rgba(26,92,255,.1);color:#123fae}
+.b-violet{background:rgba(122,92,255,.12);color:#5334cc}
+.b-grey{background:#eef2f9;color:#54637b}
+
+.score{display:flex;align-items:center;gap:8px;min-width:96px}
+.score .track{height:6px;width:56px;border-radius:4px;background:#eef2f9;overflow:hidden}
+.score .track i{display:block;height:100%;border-radius:4px}
+.s-hi i{background:linear-gradient(90deg,#12b76a,#37d99a)}
+.s-mid i{background:linear-gradient(90deg,#f79009,#fbbf24)}
+.s-lo i{background:linear-gradient(90deg,#f04438,#f87171)}
+.score b{font-size:15px}
+
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 13px;font-size:15px;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit}
+.btn:hover{border-color:#cfdaea;background:#fafcff}
+.btn.pri{background:linear-gradient(135deg,var(--blue),#3b7bff);border-color:transparent;color:#fff;box-shadow:0 6px 18px -8px rgba(26,92,255,.9)}
+.btn.pri:hover{filter:brightness(1.05)}
+.btn.sm{padding:5px 10px;font-size:14px;border-radius:8px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--mut)}
+.btn.on{background:rgba(26,92,255,.1);border-color:rgba(26,92,255,.35);color:#123fae}
+
+.sec{display:flex;align-items:flex-end;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+.sec h2{font-size:16px;margin:0;font-weight:750;letter-spacing:-.3px}
+.sec p{margin:0;font-size:15px;color:var(--mut)}
+.sec .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:20px}
+
+.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:linear-gradient(100deg,rgba(26,92,255,.07),rgba(47,199,247,.07));border:1px solid rgba(26,92,255,.14);margin-bottom:20px}
+.notice .ic{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center;flex:0 0 30px;box-shadow:var(--shadow)}
+.notice p{margin:0;font-size:15px;color:#33415c}
+.notice b{color:var(--ink)}
+
+.ex{display:none;font-size:14px;line-height:1.5;color:#123fae;background:rgba(26,92,255,.06);border:1px solid rgba(26,92,255,.16);border-left:3px solid var(--blue);border-radius:9px;padding:8px 11px;margin-bottom:12px}
+.ex em{font-style:normal;font-weight:800;display:inline-block;min-width:15px;height:15px;line-height:15px;text-align:center;background:var(--blue);color:#fff;border-radius:4px;font-size:14px;margin-right:6px}
+body.annot .ex{display:block}
+.card > .ex{margin:12px 12px 0}
+.kpi .ex{margin:0 0 10px}
+body.annot .kpi{padding-top:10px}
+
+/* howto */
+.howto{display:flex;gap:12px;flex-wrap:wrap}
+.hstep{flex:1;min-width:210px;display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:#f8faff;border:1px solid #e8eefb}
+.hstep .n{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800;flex:0 0 26px}
+.hstep b{font-size:15px;display:block;margin-bottom:3px}
+.hstep p{margin:0;font-size:15px;color:#4a5a75;line-height:1.5}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#4a5a75;margin-top:14px;padding-top:12px;border-top:1px dashed #eef2f9}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend i{width:9px;height:9px;border-radius:3px;display:block}
+
+.agent{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.ahead{display:flex;gap:11px;align-items:flex-start;padding:16px 18px 12px}
+.aico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;flex:0 0 42px;color:#fff}
+.i1{background:linear-gradient(135deg,#1a5cff,#2fc7f7)}
+.i2{background:linear-gradient(135deg,#7a5cff,#b18cff)}
+.i3{background:linear-gradient(135deg,#12b76a,#4ade80)}
+.i4{background:linear-gradient(135deg,#f79009,#fbbf24)}
+.i5{background:linear-gradient(135deg,#f04438,#f87171)}
+.ahead h4{margin:0;font-size:14px;font-weight:750;letter-spacing:-.2px}
+.ahead .role{font-size:14px;color:var(--mut);margin-top:1px}
+.st{font-size:14px;font-weight:700;padding:3px 8px;border-radius:20px;margin-left:auto;white-space:nowrap}
+.st.run{background:rgba(18,183,106,.12);color:#077a4a}
+.abody{padding:0 18px 14px;flex:1}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;padding:7px 0;border-bottom:1px dashed #eef2f9}
+.mrow span{color:var(--mut)}
+.mrow b{font-variant-numeric:tabular-nums;text-align:right}
+.ul{list-style:none;padding:0;margin:10px 0 0}
+.ul li{position:relative;padding-left:16px;font-size:15px;color:#3b4a63;margin-bottom:6px;line-height:1.45}
+.ul li::before{content:"→";position:absolute;left:0;color:var(--cyan);font-size:14px;top:1px}
+.afoot{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:#fbfcff;flex-wrap:wrap}
+
+.log{font-size:14px;line-height:1.55}
+.log .row{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed #eef2f9;flex-wrap:wrap}
+.log .row:last-child{border:none}
+.log .t{color:var(--mut2);flex:0 0 42px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.log .who{font-weight:700}
+.log .tx{color:#3b4a63;flex:1;min-width:200px}
+
+.feed{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #eef2f9;align-items:flex-start}
+.feed:last-child{border:none}
+.feed .fi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:15px;flex:0 0 26px}
+.feed p{margin:0;font-size:15px;color:#3b4a63;line-height:1.4}
+.feed .tm{font-size:14px;color:var(--mut2);margin-top:2px}
+
+.bx-top{display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(90deg,#0b1220,#16305c);color:#fff;border-radius:16px 16px 0 0;flex-wrap:wrap}
+.bx-top .nm{font-size:15px;font-weight:700}
+.bx-top .sm{font-size:14px;color:#9fb0c9}
+.bx-top .amt{margin-left:auto;font-size:17px;font-weight:800;letter-spacing:-.5px}
+.frow{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed #eef2f9;font-size:15px;align-items:center;flex-wrap:wrap}
+.frow .k{color:var(--mut);flex:0 0 148px}
+.frow .v{font-weight:600}
+.ai-panel{background:linear-gradient(170deg,#f7faff,#eef4ff);border:1px solid rgba(26,92,255,.14);border-radius:14px;padding:14px}
+.sugg{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px}
+.sugg .h{font-size:15px;font-weight:750;display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.sugg p{margin:0;font-size:14px;color:#4a5a75;line-height:1.45}
+.sugg .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chat{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.45}
+.msg.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{background:linear-gradient(135deg,#1a5cff,#3b7bff);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg .mh{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:3px}
+.input{display:flex;gap:8px;margin-top:10px}
+.input input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15px;font-family:inherit;outline:none}
+.input input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,92,255,.1)}
+
+.esc{display:flex;gap:10px;flex-wrap:wrap}
+.esc .stp{flex:1;min-width:150px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.esc .stp .n{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;margin-bottom:8px}
+.esc .stp b{font-size:15px;display:block;margin-bottom:4px}
+.esc .stp p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}
+.n1{background:#f79009}.n2{background:#f04438}.n3{background:#7a2bd6}
+.rule td{font-size:15px}
+.rule .cond{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#33415c;background:#f4f7fd;border-radius:6px;padding:2px 6px;display:inline-block}
+
+.arch{display:grid;gap:14px}
+.layer{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+.lbox{flex:1;min-width:180px;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}
+.lbox .lt{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut2);font-weight:700;margin-bottom:7px}
+.lbox b{font-size:15px;display:block;margin-bottom:3px}
+.lbox p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}
+.arw{display:flex;justify-content:center;color:#c3cfe2;font-size:16px;margin:-2px 0}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.kbd{font-size:14px;border:1px solid var(--line);background:#f7faff;border-radius:7px;padding:3px 8px;color:#33415c;font-weight:600}
+
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),var(--cyan),#12b76a)}
+.tl .it{position:relative;margin-bottom:18px}
+.tl .it::before{content:"";position:absolute;left:-22px;top:5px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl .it h5{margin:0 0 3px;font-size:15px;font-weight:750}
+.tl .it .wk{font-size:14px;color:var(--blue);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tl .it p{margin:3px 0 0;font-size:15px;color:#3b4a63;line-height:1.5}
+.price{font-size:15px;color:var(--mut)}
+.price b{color:var(--ink);font-size:15px}
+
+/* ================= TELEGRAM ================= */
+.tg-stage{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+@media(max-width:1240px){.tg-stage{grid-template-columns:1fr}}
+.tg-tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.tg-app{
+  --tg-panel:#fff; --tg-panel2:#f4f4f5; --tg-head:#fff; --tg-line:#e3e7ec; --tg-text:#000; --tg-text2:#707579;
+  --tg-muted:#a0acb6; --tg-chatbg:#e3e7ec; --tg-in:#fff; --tg-out:#eeffde; --tg-accent:#3390ec;
+  --tg-hover:#f4f4f5; --tg-time:#a0acb6; --tg-check:#4fae4e; --tg-svc:rgba(0,0,0,.16);
+  display:grid;grid-template-columns:296px 1fr;height:700px;border-radius:14px;overflow:hidden;
+  border:1px solid #d6dce4;box-shadow:0 26px 60px -34px rgba(11,18,32,.55);
+  background:var(--tg-panel);color:var(--tg-text);font-size:15px;transition:background .2s;
+}
+.tg-app.dark{
+  --tg-panel:#212d3b; --tg-panel2:#1b2735; --tg-head:#212d3b; --tg-line:#0e1621; --tg-text:#fff; --tg-text2:#8b9bab;
+  --tg-muted:#6b7f95; --tg-chatbg:#0e1621; --tg-in:#182533; --tg-out:#2b5278; --tg-accent:#5ca9f2;
+  --tg-hover:#2b3b4d; --tg-time:#6b7f95; --tg-check:#71bbe2; --tg-svc:rgba(255,255,255,.1);
+  border-color:#0e1621;
+}
+.tg-left{background:var(--tg-panel);border-right:1px solid var(--tg-line);display:flex;flex-direction:column;min-width:0;min-height:0}
+.tg-lhead{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--tg-line)}
+.tg-burger{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--tg-text2);font-size:15px;cursor:pointer;flex:0 0 34px}
+.tg-burger:hover{background:var(--tg-hover)}
+.tg-search{flex:1;height:34px;border-radius:17px;background:var(--tg-panel2);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--tg-muted);font-size:15px}
+.tg-filters{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--tg-line)}
+.tg-filters span{font-size:15px;color:var(--tg-text2);padding:4px 10px;border-radius:12px;cursor:pointer}
+.tg-filters span.on{background:var(--tg-accent);color:#fff}
+.tg-list{flex:1;overflow:auto;min-height:0}
+.tg-item{display:flex;gap:10px;padding:9px 12px;cursor:pointer;align-items:center;position:relative}
+.tg-item:hover{background:var(--tg-hover)}
+.tg-item.on{background:var(--tg-accent);color:#fff}
+.tg-item.on .tg-prev,.tg-item.on .tg-time2{color:rgba(255,255,255,.85)}
+.tg-av{width:46px;height:46px;border-radius:50%;flex:0 0 46px;display:grid;place-items:center;font-size:15px;font-weight:700;color:#fff;position:relative}
+.tg-av.g1{background:linear-gradient(135deg,#2f9bff,#1d6fdc)}
+.tg-av.g2{background:linear-gradient(135deg,#7a5cff,#4d34c4)}
+.tg-av.g3{background:linear-gradient(135deg,#12b76a,#0b8a52)}
+.tg-av.g4{background:linear-gradient(135deg,#f79009,#c25f00)}
+.tg-av.g5{background:linear-gradient(135deg,#f04438,#b32318)}
+.tg-av .bot{position:absolute;right:-2px;bottom:-2px;width:17px;height:17px;border-radius:50%;background:var(--tg-panel);color:var(--tg-accent);display:grid;place-items:center;font-size:9px;border:2px solid var(--tg-panel)}
+.tg-item.on .tg-av .bot{border-color:var(--tg-accent);background:var(--tg-accent);color:#fff}
+.tg-mid{flex:1;min-width:0}
+.tg-name{font-size:15px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-prev{font-size:15px;color:var(--tg-text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:1px}
+.tg-right2{text-align:right;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.tg-time2{font-size:14px;color:var(--tg-muted)}
+.tg-unread{background:#4fae4e;color:#fff;font-size:14px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+.tg-item.on .tg-unread{background:#fff;color:var(--tg-accent)}
+.tg-chat{display:flex;flex-direction:column;background:var(--tg-chatbg);min-width:0;min-height:0}
+.tg-chead{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--tg-head);border-bottom:1px solid var(--tg-line);min-height:52px}
+.tg-chead .tg-av{width:36px;height:36px;flex:0 0 36px;font-size:15px}
+.tg-chead .nm{font-size:14px;font-weight:600;line-height:1.2}
+.tg-chead .stt{font-size:15px;color:var(--tg-text2)}
+.tg-chead .tools{margin-left:auto;display:flex;gap:14px;color:var(--tg-text2);font-size:15px}
+.tg-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:7px;
+  background-image:radial-gradient(circle at 12px 12px, rgba(255,255,255,.5) 2px, transparent 2px),radial-gradient(circle at 42px 42px, rgba(255,255,255,.5) 2px, transparent 2px);
+  background-size:60px 60px}
+.tg-app.dark .tg-msgs{background-image:radial-gradient(circle at 12px 12px, rgba(255,255,255,.03) 2px, transparent 2px),radial-gradient(circle at 42px 42px, rgba(255,255,255,.03) 2px, transparent 2px)}
+.tg-svc,.tg-day{align-self:center;font-size:15px;color:#fff;background:var(--tg-svc);padding:3px 10px;border-radius:12px;margin:4px 0}
+.tg-app.dark .tg-svc,.tg-app.dark .tg-day{color:#cfdce8}
+.tg-b{max-width:68%;padding:6px 10px 7px;border-radius:12px;box-shadow:0 1px 1px rgba(0,0,0,.08);font-size:15px;line-height:1.42;position:relative;background:var(--tg-in);color:var(--tg-text);align-self:flex-start;border-bottom-left-radius:4px;word-wrap:break-word}
+.tg-b.out{background:var(--tg-out);align-self:flex-end;border-bottom-left-radius:12px;border-bottom-right-radius:4px}
+.tg-b .fwd{font-size:15px;color:var(--tg-accent);font-weight:600;margin-bottom:3px;border-left:2px solid var(--tg-accent);padding-left:6px}
+.tg-b .au{font-size:15px;color:var(--tg-accent);font-weight:600;margin-bottom:2px}
+.tg-b .tm{display:block;font-size:14px;color:var(--tg-time);text-align:right;margin-top:2px;white-space:nowrap}
+.tg-b .tm .ck{color:var(--tg-check);letter-spacing:-2px;margin-left:2px}
+.tg-b .line{display:block;height:3px}
+.tg-doc{display:flex;gap:9px;align-items:center;margin-top:2px}
+.tg-doc .fi{width:34px;height:34px;border-radius:50%;background:var(--tg-accent);color:#fff;display:grid;place-items:center;font-size:14px;flex:0 0 34px}
+.tg-doc .fn{font-size:15px;font-weight:600;color:var(--tg-accent);word-break:break-all}
+.tg-doc .fs{font-size:14px;color:var(--tg-text2)}
+.tg-ik{margin:6px -10px -7px;border-top:1px solid var(--tg-line);display:flex;flex-wrap:wrap}
+.tg-ik button{flex:1 1 50%;background:transparent;border:none;border-left:1px solid var(--tg-line);color:var(--tg-accent);font-size:15px;font-weight:600;padding:9px 6px;cursor:pointer;font-family:inherit}
+.tg-ik button:first-child{border-left:none}
+.tg-ik button:hover{background:rgba(51,144,236,.08)}
+.tg-typing{align-self:flex-start;background:var(--tg-in);border-radius:12px;padding:9px 13px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.tg-typing i{width:6px;height:6px;border-radius:50%;background:var(--tg-muted);animation:blink 1.2s infinite}
+.tg-typing i:nth-child(2){animation-delay:.2s}
+.tg-typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+.tg-kb{background:var(--tg-panel);border-top:1px solid var(--tg-line);padding:6px 8px 2px}
+.tg-kb .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg-kb button{background:var(--tg-panel);border:none;border-radius:8px;padding:8px 6px;font-size:15px;font-family:inherit;color:var(--tg-text);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.tg-kb button:hover{background:var(--tg-hover)}
+.tg-input{display:flex;align-items:center;gap:10px;background:var(--tg-panel);border-top:1px solid var(--tg-line);padding:9px 12px}
+.tg-input .ic{color:var(--tg-text2);font-size:16px;cursor:pointer}
+.tg-input input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:15px;color:var(--tg-text)}
+.tg-input input::placeholder{color:var(--tg-muted)}
+.tg-phone{width:300px;border-radius:34px;background:#0b1220;padding:8px;box-shadow:0 26px 50px -28px rgba(11,18,32,.7);margin:0 auto}
+.tg-phone .screen{border-radius:27px;overflow:hidden;background:#e3e7ec;height:560px;display:flex;flex-direction:column;color:#000;font-size:15px}
+.tg-phone .notch{height:20px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px;color:#111;font-weight:600}
+.tg-phone .ph-head{background:#fff;padding:7px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #e3e7ec}
+.tg-phone .ph-head .tg-av{width:28px;height:28px;flex:0 0 28px;font-size:14px}
+.tg-phone .ph-head .nm{font-size:15px;font-weight:600}
+.tg-phone .ph-head .stt{font-size:14px;color:#707579}
+.tg-phone .ph-body{flex:1;overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:5px}
+.tg-phone .tg-b{font-size:14px;max-width:86%;padding:5px 8px}
+.tg-phone .tg-b .tm{font-size:9px}
+.tg-phone .ph-kb{background:#fff;padding:5px;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-top:1px solid #e3e7ec}
+.tg-phone .ph-kb div{background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.14);padding:6px 4px;text-align:center;font-size:14px}
+.tg-phone .ph-in{background:#fff;border-top:1px solid #e3e7ec;padding:6px 10px;color:#a0acb6;font-size:14px}
+
+.g-step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed #eef2f9}
+.g-step:last-child{border:none}
+.g-step .n{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800;flex:0 0 26px}
+.g-step b{font-size:15px;display:block}
+.g-step p{margin:3px 0 0;font-size:15px;color:#3b4a63;line-height:1.5}
+.gcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.gcard .gh{padding:14px 16px;background:linear-gradient(120deg,rgba(26,92,255,.08),rgba(47,199,247,.05));border-bottom:1px solid var(--line)}
+.gcard .gh .num{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.08em}
+.gcard .gh h4{margin:2px 0 0;font-size:14px;letter-spacing:-.2px}
+.gcard .gb{padding:14px 16px;font-size:15px;color:#3b4a63;line-height:1.55;flex:1}
+.gcard .gb p{margin:0 0 9px}
+.gcard .gb p:last-child{margin:0}
+.gcard .gb .lb{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut2);font-weight:700;display:block;margin-bottom:2px}
+.quote{background:#f7faff;border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;padding:9px 12px;font-size:15px;color:#1e293b;font-style:italic}
+
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px}
+@media(max-width:900px){.gloss{grid-template-columns:1fr}}
+.gloss div{font-size:15px;color:#4a5a75;line-height:1.5;padding-bottom:8px;border-bottom:1px dashed #eef2f9}
+.gloss b{color:var(--ink);display:block;font-size:15px}
+
+.rw{display:flex;gap:10px;padding:11px 0;border-bottom:1px dashed #eef2f9;align-items:flex-start}
+.rw:last-child{border:none}
+.rw .ic{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:14px;flex:0 0 22px;font-weight:800;color:#fff}
+.rw .ic.bad{background:var(--red)}
+.rw .ic.good{background:var(--green)}
+.rw b{font-size:15px;display:block}
+.rw p{margin:2px 0 0;font-size:15px;color:#4a5a75;line-height:1.5}
+.rw .fix{display:inline-block;margin-top:5px;font-size:14px;color:#077a4a;background:rgba(18,183,106,.1);border-radius:7px;padding:2px 8px;font-weight:600}
+
+/* Readable workspace */
+:root {
+  --ink:#101d31;
+  --mut:#485a72;
+  --mut2:#53647b;
+  --line:#dbe3ee;
+  --bg:#f1f4f8;
+  --blue:#174bcc;
+  --green:#08774d;
+  --red:#b92337;
+  --shadow:0 3px 12px rgba(20,39,68,.05);
+}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+button{line-height:1.3}
+:focus-visible{outline:3px solid #4176fc;outline-offset:3px}
+.side{background:#101d31;width:246px;flex-basis:246px;padding:24px 14px}
+.brand b{font-size:21px;font-weight:800}
+.brand span,.navlab{color:#a7b7cd;font-size:13px}
+.navlab{margin:22px 10px 7px;letter-spacing:.06em}
+.nav a{padding:10px 12px;min-height:44px;font-size:15px;color:#d9e3f0;font-weight:600;line-height:1.35}
+.nav a.on{background:#26476d;box-shadow:none}
+.nav a.on::before{background:#8cb7ff}
+.nav .pill{background:#fce5e9;color:#9e1d30}
+.side-foot{display:none}
+.top{min-height:76px;height:auto;padding:12px clamp(18px,3vw,40px);gap:14px;background:#fff}
+.top h1{font-size:22px;font-weight:800;line-height:1.2}
+.top .sub{font-size:14px;margin-top:3px}
+.top .right .chip,.top .ava{display:none}
+.menu-toggle{display:none!important}
+.wrap{padding:26px clamp(18px,3vw,40px) 60px}
+.page{min-width:0}
+.page.on{animation:none}
+.card{min-width:0}
+.card-h,.card-b{padding:18px 22px}
+.card-h h3{font-size:19px;line-height:1.3;letter-spacing:-.02em}
+.card-h .tag{font-size:13px;color:var(--mut);background:#edf2f8}
+.card-h .btn{margin-left:auto}
+.card p,.card-b{overflow-wrap:anywhere}
+.grid{gap:18px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.g2e{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sec{margin:34px 0 14px}
+.sec h2{font-size:24px;line-height:1.2}
+.sec .ln{display:none}
+.sec p{font-size:15px}
+.kpi{padding:20px}
+.kpi .lab{font-size:15px;font-weight:650;line-height:1.35}
+.kpi .val{font-size:clamp(29px,3vw,42px);line-height:1.15}
+.kpi .delta{font-size:14px}
+.spark{display:none}
+.btn,.btn.sm{min-height:44px;padding:9px 14px;font-size:15px;font-weight:700;border-radius:10px;justify-content:center;text-align:center;border-color:#bbc9dd}
+.btn.pri,.btn.pri:hover{background:#174bcc;border-color:#174bcc;color:#fff;box-shadow:none}
+.btn:hover:not(:disabled){background:#eaf1ff}
+.btn.pri:hover:not(:disabled){background:#103dba}
+.btn:disabled,.btn.pri:disabled{background:#eef1f5;color:#59687d;border-color:#e0e6ee;cursor:default;filter:none}
+.notice{background:#edf3fa;border-color:#dbe5f1}
+.notice p,.ex{font-size:15px}
+.demo-guide{display:none;margin-top:24px}
+body.annot .demo-guide{display:block}
+.overview{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;margin-bottom:20px}
+.overview-copy,.overview-risk{border-radius:18px;padding:clamp(20px,3vw,34px)}
+.overview-copy{background:#102744;color:#fff}
+.overview-copy p{color:#d2e0f3;margin:10px 0 0;max-width:48ch}
+.overview-copy .overview-period{margin:0;font-size:14px;font-weight:650}
+.overview h2{font-size:clamp(30px,3.8vw,52px);line-height:1.07;letter-spacing:-.04em;margin:12px 0}
+.overview-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.overview-actions .pri{background:#3d6af2;border-color:#3d6af2}
+.overview-risk{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.risk-label{color:#a7192e;font-weight:750;font-size:16px}
+.overview-risk strong{font-size:clamp(38px,5vw,62px);line-height:1.1;margin-top:6px;letter-spacing:-.05em}
+.overview-risk strong span{font-size:20px;letter-spacing:0}
+.overview-risk p{color:var(--mut);margin:7px 0 18px}
+.overview-risk .btn{text-align:left}
+table{font-size:15px}
+th{font-size:13px;letter-spacing:.035em;text-transform:none;color:var(--mut)}
+td,th{padding:12px 14px}
+.ahead{flex-wrap:wrap}
+.ahead h4,.gcard .gh h4,.tl .it h5{font-size:18px;line-height:1.25}
+.afoot,.bx-top,.input{flex-wrap:wrap}
+.input input,.tg-input input{min-width:0;font-size:16px}
+.log .tx{min-width:0}
+.tg-stage{grid-template-columns:minmax(0,1fr)}
+.tg-app{grid-template-columns:minmax(190px,32%) minmax(0,1fr)}
+.tg-phone{max-width:100%}
+.tg-kb button,.tg-ik button{min-height:40px}
+.tg-b{font-size:15px;overflow-wrap:anywhere}
+.tg-b .tm{font-size:12px}
+.tg-phone .ph-body{overflow:auto}
+@media(min-width:1440px){.tg-stage{grid-template-columns:minmax(0,1fr) 300px}}
+.tg-chat,.tg-left{min-width:0}
+@media(max-width:1220px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3,.g2e{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1050px){
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .overview{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px){
+  .side{display:none;position:fixed;inset:0 auto 0 0;width:min(290px,84vw);height:100dvh;box-shadow:0 0 0 100vmax #101d3170;padding-top:74px}
+  .nav-open .side{display:block;z-index:25}
+  .nav-open .top{z-index:30}
+  .menu-toggle{display:inline-flex!important;flex:none}
+  .top{gap:10px}
+  .top h1{font-size:17px}
+  .top .sub{display:none}
+  .overview{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+}
+@media(max-width:620px){
+  .top{flex-wrap:wrap;padding:9px 12px;min-height:64px}
+  .top h1{font-size:16px}
+  .top .btn{padding-inline:9px;font-size:14px}
+  .top .right{gap:0}
+  .wrap{padding:16px 12px 36px}
+  .overview,.g3,.g2e{grid-template-columns:minmax(0,1fr)}
+  .overview h2 br{display:none}
+  .overview-actions .btn{width:100%;justify-content:space-between}
+  .grid,.overview{gap:12px}
+  .kpi,.card-h,.card-b{padding:14px}
+  .kpi .lab,.kpi .delta{font-size:14px}
+  .card-h h3{font-size:18px}
+  .tg-app{display:flex;flex-direction:column;height:760px}
+  .tg-app .tg-left{flex:0 0 auto;min-height:0}
+  .tg-app .tg-list{display:flex;overflow-x:auto}
+  .tg-app .tg-item{min-width:174px;max-width:174px}
+  .tg-app .tg-lhead,.tg-app .tg-filters,.tg-app .tg-item .tg-right2,.tg-app .tg-chead .tools{display:none}
+  .tg-app .tg-b{max-width:94%}
+  .tg-app .tg-chat{flex:1;min-height:0}
+  .tg-kb button{font-size:14px}
+  .hstep,.lbox,.esc .stp{min-width:0;flex-basis:100%}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side" id="workspaceNav">
+    <div class="brand">
+      <div class="logo">АБ</div>
+      <div>
+        <b>АвтоБаки</b>
+        <span>Панель продаж</span>
+      </div>
+    </div>
+
+    <div class="navlab">Рабочее пространство</div>
+    <nav class="nav" id="nav" aria-label="Рабочее пространство">
+      <a href="#p-dash" data-page="dash" class="on" aria-current="page"><span class="ico">◧</span> Обзор продаж</a>
+      <a href="#p-agents" data-page="agents"><span class="ico">✦</span> ИИ-агенты</a>
+      <a href="#p-leads" data-page="leads"><span class="ico">◈</span> Лиды</a>
+      <a href="#p-deal" data-page="deal"><span class="ico">◫</span> Сделка и ИИ</a>
+      <a href="#p-alerts" data-page="alerts"><span class="ico">⚑</span> Просроченные задачи <span class="pill">11</span></a>
+      <a href="#p-tg" data-page="tg"><span class="ico">✈</span> Telegram-бот</a>
+    </nav>
+
+    <div class="navlab">Проект</div>
+    <nav class="nav" aria-label="Проект">
+      <a href="#p-guide" data-page="guide"><span class="ico">📖</span> Гид для презентации</a>
+      <a href="#p-arch" data-page="arch"><span class="ico">⌗</span> Архитектура</a>
+      <a href="#p-plan" data-page="plan"><span class="ico">◷</span> Этапы и стоимость</a>
+      <a href="#p-review" data-page="review"><span class="ico">✎</span> Правки и риски</a>
+    </nav>
+
+    <div class="side-foot">
+      <p>Агенты работают · 24/7</p>
+      <div class="bar"><i style="width:87%"></i></div>
+      <div class="mini"><span>Лимит LLM за сутки</span><span>87%</span></div>
+      <div class="mini" style="margin-top:8px"><span>Задач в очереди</span><span style="color:#cbd5e1">34</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="btn menu-toggle" id="menuToggle" aria-controls="workspaceNav" aria-expanded="false">Разделы</button>
+      <div>
+        <h1 id="ttl" tabindex="-1">Обзор продаж</h1>
+        <div class="sub" id="stl">Прототип для Битрикс24 · демоданные</div>
+      </div>
+      <div class="right">
+        <button class="btn sm" id="annoBtn" aria-pressed="false">Пояснения</button>
+        <div class="chip"><span class="dot"></span> Все агенты онлайн</div>
+        <div class="chip">Период: <b>ноябрь 2026</b></div>
+        <div class="ava">АС</div>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="page on" id="p-dash">
+
+        <div class="overview">
+          <div class="overview-copy">
+            <p class="overview-period">Ноябрь 2026</p>
+            <h2>Продажи и задачи<br> в одном окне</h2>
+            <p>Посмотрите, кого нашли ИИ-агенты, как лиды движутся к оплате и где клиент ждёт ответа.</p>
+            <div class="overview-actions">
+              <button class="btn pri" data-open-page="alerts">Проверить просрочки <span aria-hidden="true">→</span></button>
+              <button class="btn" data-open-page="leads">Открыть лиды <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="overview-risk">
+            <span class="risk-label">Требуют внимания</span>
+            <strong>11 <span>задач</span></strong>
+            <p>812 000 ₽ в сделках под риском</p>
+            <button class="btn" data-open-page="tg">Посмотреть уведомления в Telegram <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+
+        <div class="grid g4">
+          <div class="card kpi">
+            <div class="ex"><em>1</em><b>Новые лиды.</b> Сколько компаний агент привёл за месяц. Растёт, а сделок нет — проблема не в ИИ, а в скоринге или в скорости менеджеров.</div>
+            <div class="lab">Новые лиды за месяц</div>
+            <div class="val">412</div>
+            <div class="delta up">▲ 38% к октябрю</div>
+            <svg class="spark" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0,20 L15,18 L30,19 L45,14 L60,15 L75,10 L90,11 L105,6 L120,4" fill="none" stroke="#12b76a" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card kpi">
+            <div class="ex"><em>2</em><b>Квалифицировано.</b> Сколько из них похожи на вашего клиента (скор ≥ 70). Это ёмкость рынка, которую физически можно обработать.</div>
+            <div class="lab">Квалифицировано агентом</div>
+            <div class="val">168 <small>из 412</small></div>
+            <div class="delta">41% прошли скоринг ≥ 70</div>
+            <svg class="spark" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0,22 L15,20 L30,16 L45,17 L60,13 L75,12 L90,9 L105,8 L120,6" fill="none" stroke="#1a5cff" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card kpi">
+            <div class="ex"><em>3</em><b>Конверсия в оплату.</b> 21 оплата из 412 лидов. Ниже 3% — менять оффер или список клиентов. Выше 6% — можно вкладывать больше в сбор базы.</div>
+            <div class="lab">Конверсия лид → оплата</div>
+            <div class="val">5,1<small>%</small></div>
+            <div class="delta up">▲ 1,6 п.п. (было 3,5%)</div>
+            <svg class="spark" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0,24 L20,22 L40,21 L60,17 L80,14 L100,10 L120,7" fill="none" stroke="#7a5cff" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card kpi">
+            <div class="ex"><em>4</em><b>Просроченные задачи.</b> Дисциплина. Больше 20% от созданных — менеджеры не успевают, и самые дорогие лиды просто сгорят.</div>
+            <div class="lab">Просроченные задачи</div>
+            <div class="val" style="color:var(--red)">11 <small>задач</small></div>
+            <div class="delta down">▼ 64% после автоконтроля</div>
+            <svg class="spark" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0,5 L15,7 L30,10 L45,9 L60,14 L75,16 L90,18 L105,20 L120,22" fill="none" stroke="#f04438" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="sec"><h2>Воронка и динамика</h2><div class="ln"></div><p>сквозная аналитика из Битрикс24</p></div>
+
+        <div class="grid g2">
+          <div class="card">
+            <div class="ex"><em>5</em><b>Воронка = стадии вашей CRM.</b> Проценты справа — сколько дошло до следующего шага. Ищите самое узкое место: там теряются деньги.</div>
+            <div class="card-h"><h3>Воронка B2B-продаж</h3><span class="tag">ноябрь 2026</span></div>
+            <div class="card-b">
+              <div id="funnel"></div>
+              <div style="display:flex;gap:18px;margin-top:16px;font-size:14px;color:var(--mut);flex-wrap:wrap">
+                <span><b style="color:var(--ink)">Средний цикл:</b> 34 дня (−11)</span>
+                <span><b style="color:var(--ink)">Средний чек:</b> 186 000 ₽</span>
+                <span><b style="color:var(--ink)">Топ-продукт:</b> бак 700 л</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ex"><em>6</em><b>Две линии.</b> Синяя — что нашёл ИИ, голубая — что пришло само. Синяя упала — сломался парсинг или воркфлоу, это техника, а не рынок.</div>
+            <div class="card-h"><h3>Лиды по неделям</h3><span class="tag">ИИ-канал vs входящие</span></div>
+            <div class="card-b">
+              <svg viewBox="0 0 340 190" style="width:100%;height:auto">
+                <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a5cff" stop-opacity=".28"/><stop offset="100%" stop-color="#1a5cff" stop-opacity="0"/></linearGradient></defs>
+                <g stroke="#eef2f9" stroke-width="1">
+                  <line x1="30" y1="20" x2="330" y2="20"/><line x1="30" y1="60" x2="330" y2="60"/><line x1="30" y1="100" x2="330" y2="100"/><line x1="30" y1="140" x2="330" y2="140"/><line x1="30" y1="160" x2="330" y2="160"/>
+                </g>
+                <g fill="#53647b" font-size="11" font-family="Inter,Arial">
+                  <text x="6" y="23">120</text><text x="10" y="63">90</text><text x="10" y="103">60</text><text x="10" y="143">30</text>
+                  <text x="34" y="176">W1</text><text x="86" y="176">W2</text><text x="138" y="176">W3</text><text x="190" y="176">W4</text><text x="242" y="176">W5</text><text x="294" y="176">W6</text>
+                </g>
+                <path d="M42,118 L94,104 L146,86 L198,72 L250,50 L302,34 L302,160 L42,160 Z" fill="url(#ga)"/>
+                <path d="M42,118 L94,104 L146,86 L198,72 L250,50 L302,34" fill="none" stroke="#1a5cff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M42,140 L94,136 L146,130 L198,128 L250,120 L302,116" fill="none" stroke="#2fc7f7" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                <g fill="#1a5cff"><circle cx="42" cy="118" r="3"/><circle cx="146" cy="86" r="3"/><circle cx="250" cy="50" r="3"/><circle cx="302" cy="34" r="3.6"/></g>
+              </svg>
+              <div style="display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:4px;flex-wrap:wrap">
+                <span style="display:flex;gap:6px;align-items:center"><i style="width:16px;height:3px;background:#1a5cff;border-radius:2px;display:block"></i> Найдено ИИ</span>
+                <span style="display:flex;gap:6px;align-items:center"><i style="width:16px;height:3px;background:#2fc7f7;border-radius:2px;display:block"></i> Входящие с сайта</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card">
+            <div class="ex"><em>7</em><b>Рабочий список на утро.</b> Конкретные задачи, суммы и виновник. «Напомнить» отправляет пуш. С этого блока начинается планёрка: 5 минут — и все при деле.</div>
+            <div class="card-h"><h3>Какие задачи просрочены</h3><button class="btn sm" data-open-page="alerts">Все просрочки →</button></div>
+            <div style="overflow:auto">
+              <table>
+                <thead><tr><th>Задача / сделка</th><th>Ответственный</th><th>Просрочка</th><th>Уровень</th><th></th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><div class="b">Отправить КП на 4 бака 700 л</div><div class="small">ООО «ТрансЛогистик» · 340 000 ₽</div></td>
+                    <td>И. Смирнов</td><td class="mono b" style="color:var(--red)">+3 дня</td>
+                    <td><span class="badge b-red">Эскалация РОП</span></td><td><button class="btn sm" data-open-page="tg">Пример в Telegram</button></td>
+                  </tr>
+                  <tr>
+                    <td><div class="b">Согласовать цену аналога Schmitz</div><div class="small">АО «СеверТранс» · 212 000 ₽</div></td>
+                    <td>А. Кравец</td><td class="mono b" style="color:var(--amber)">+1 день</td>
+                    <td><span class="badge b-amber">Напоминание</span></td><td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Напомнить</button></td>
+                  </tr>
+                  <tr>
+                    <td><div class="b">Прозвонить 12 лидов из «Скаута»</div><div class="small">пакет «Перевозчики СПб»</div></td>
+                    <td>Д. Орлова</td><td class="mono b" style="color:var(--red)">+5 дней</td>
+                    <td><span class="badge b-red">Эскалация РОП</span></td><td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Напомнить</button></td>
+                  </tr>
+                  <tr>
+                    <td><div class="b">Дозаполнить карточку (ИНН, парк)</div><div class="small">ИП Кузнецов А. В.</div></td>
+                    <td>ИИ-агент</td><td class="mono b" style="color:var(--mut2)">—</td>
+                    <td><span class="badge b-green">Закрыто агентом</span></td><td><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ex"><em>8</em><b>Активность агентов.</b> Что роботы сделали за часы. Нужна не для красоты: пустая лента = агент упал и лиды не идут. Это техмониторинг.</div>
+            <div class="card-h"><h3>Активность агентов</h3><span class="tag">последние события</span></div>
+            <div class="card-b" style="padding-top:12px"><div id="feed"></div></div>
+          </div>
+        </div>
+
+        <div class="grid g3" style="margin-top:16px">
+          <div class="card kpi">
+            <div class="ex"><em>9</em><b>Выручка от ИИ.</b> 3,9 млн из 10,3 млн = 38% выручки отдела продаж. Это ответ на вопрос «зачем мы это делали».</div>
+            <div class="lab">Выручка от ИИ-канала</div>
+            <div class="val">3,9 <small>млн ₽</small></div>
+            <div class="delta up">▲ 38% выручки отдела (10,3 млн ₽)</div>
+          </div>
+          <div class="card kpi">
+            <div class="ex"><em>10</em><b>Стоимость лида.</b> Данные и модель (130 тыс ₽) ÷ 412 лидов = 315 ₽. Холодный обзвон ≈ 890 ₽ за контакт. С этой цифрой идут к собственнику.</div>
+            <div class="lab">Стоимость лида (CAC)</div>
+            <div class="val">315 <small>₽</small></div>
+            <div class="delta up">▼ в 2,8× дешевле обзвона (≈890 ₽)</div>
+          </div>
+          <div class="card kpi">
+            <div class="ex"><em>11</em><b>Скорость реакции.</b> После 15 минут конверсия падает в 2–3 раза: клиент уже написал конкуренту. Агент закрывает это, потому что пишет за секунды.</div>
+            <div class="lab">Время первого касания</div>
+            <div class="val">7 <small>мин</small></div>
+            <div class="delta up">SLA ≤ 15 мин · выполняется на 96%</div>
+          </div>
+        </div>
+        <div class="card demo-guide">
+          <div class="card-h"><h3>Как читать дашборд</h3></div>
+          <div class="card-b">
+            <div class="howto">
+              <div class="hstep"><div class="n">1</div><div><b>Сначала блок «Просрочено»</b><p>Что горит и кто виноват. 5 минут — и все заняты делом. Не начинайте с красивых графиков.</p></div></div>
+              <div class="hstep"><div class="n">2</div><div><b>Потом воронка</b><p>Одна цифра в процентах между шагами — самое узкое место. Туда и вкладываем усилия на неделе.</p></div></div>
+              <div class="hstep"><div class="n">3</div><div><b>В конце деньги</b><p>Выручка, стоимость лида, SLA. Это для ответа на вопрос «а сколько мы заработали».</p></div></div>
+            </div>
+            <div class="legend">
+              <span><i style="background:var(--green)"></i> зелёный — всё в норме, не трогаем</span>
+              <span><i style="background:var(--amber)"></i> жёлтый — внимание, срок подходит</span>
+              <span><i style="background:var(--red)"></i> красный — деньги под угрозой, действуем сегодня</span>
+              <span style="margin-left:auto">Каждый красный блок = конкретный человек и конкретная сделка</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ============ AGENTS ============ -->
+      <section class="page" id="p-agents">
+        <div class="notice">
+          <div class="ic">✦</div>
+          <p><b>Пять узких агентов вместо одного «умного».</b> Каждый отвечает за свой участок и пишет результат прямо в Битрикс24. Любое действие видно в таймлайне и откатывается одной кнопкой — это главный аргумент для менеджеров, которые боятся, что «робот наделает дел».</p>
+        </div>
+
+        <div class="grid g3">
+          <div class="card agent">
+            <div class="ahead"><div class="aico i1">⌕</div><div><h4>Скаут</h4><div class="role">поиск и сбор рынка</div></div><span class="st run">работает</span></div>
+            <div class="abody">
+              <div class="mrow"><span>Собрано компаний</span><b>483</b></div>
+              <div class="mrow"><span>Валидных, попало в CRM</span><b>412 (85%)</b></div>
+              <div class="mrow"><span>Отсеяно дублей / закрытых</span><b>71</b></div>
+              <ul class="ul">
+                <li>Ищет перевозчиков, автопарки, сервисы, дилеров прицепов: регион, ОКВЭД, парк ≥ 20 ТС</li>
+                <li>Источники: Контур.Компас / СБИС (по API), 2ГИС, сайты, отраслевые каталоги</li>
+                <li>Проверяет по ИНН: компания действует, выручка, арбитраж, лизинг техники</li>
+              </ul>
+            </div>
+            <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">Запустить сбор</button><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Фильтры ICP</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
+          </div>
+
+          <div class="card agent">
+            <div class="ahead"><div class="aico i2">◈</div><div><h4>Обогатитель</h4><div class="role">данные и скоринг</div></div><span class="st run">работает</span></div>
+            <div class="abody">
+              <div class="mrow"><span>Карточек дозаполнено</span><b>412</b></div>
+              <div class="mrow"><span>Найдено ЛПР с контактом</span><b>279 (68%)</b></div>
+              <div class="mrow"><span>Средний скор базы</span><b>62 / 100</b></div>
+              <ul class="ul">
+                <li>Достаёт ИНН, парк, марки и годы техники, историю закупок, контакт снабженца</li>
+                <li>Считает балл по формуле с открытыми весами — менеджер видит, из чего он сложился</li>
+                <li>Пишет в карточку «боль» клиента: износ баков, ремонт радиаторов, паллетные ящики</li>
+              </ul>
+            </div>
+            <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">Правила скора</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
+          </div>
+
+          <div class="card agent">
+            <div class="ahead"><div class="aico i3">✉</div><div><h4>SDR-агент</h4><div class="role">аутрич: почта и Telegram</div></div><span class="st run">работает</span></div>
+            <div class="abody">
+              <div class="mrow"><span>Касаний за месяц</span><b>1 860</b></div>
+              <div class="mrow"><span>Открыли письмо</span><b>54%</b></div>
+              <div class="mrow"><span>Ответили / из них горячих</span><b>127 / 48</b></div>
+              <ul class="ul">
+                <li>Пишет персонально: марка парка, модель бака, объём, аналог Schmitz, сроки</li>
+                <li>Цепочка 4 касания: письмо → Telegram → задача на звонок → пауза на 30 дней</li>
+                <li>Сам отвечает на «пришлите прайс» и передаёт горячий диалог человеку</li>
+              </ul>
+            </div>
+            <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">Сценарии</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
+          </div>
+
+          <div class="card agent">
+            <div class="ahead"><div class="aico i4">◫</div><div><h4>Продавец</h4><div class="role">подбор и КП</div></div><span class="st run">работает</span></div>
+            <div class="abody">
+              <div class="mrow"><span>КП сформировано</span><b>46</b></div>
+              <div class="mrow"><span>Подбор по VIN / артикулу</span><b>318 запросов</b></div>
+              <div class="mrow"><span>КП → оплата</span><b>21 из 41 (51%)</b></div>
+              <ul class="ul">
+                <li>Ищет по каталогу, прайсам и техдокам: подбирает бак, радиатор, турбину под марку и год</li>
+                <li>Собирает КП в PDF за 40 секунд, считает доставку, добавляет вариант «из наличия»</li>
+                <li>Готовит ответы на «дорого / у нас свой поставщик» из базы закрытых сделок</li>
+              </ul>
+            </div>
+            <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">База знаний</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
+          </div>
+
+          <div class="card agent">
+            <div class="ahead"><div class="aico i5">⚑</div><div><h4>Контролёр</h4><div class="role">SLA, просрочки, эскалация</div></div><span class="st run">работает</span></div>
+            <div class="abody">
+              <div class="mrow"><span>Просрочек поймано</span><b>138</b></div>
+              <div class="mrow"><span>Закрыто после напоминания</span><b>127 (92%)</b></div>
+              <div class="mrow"><span>Осталось открытых</span><b>11</b></div>
+              <ul class="ul">
+                <li>Каждые 15 минут сверяет задачи, дела, стадии и срок первого касания</li>
+                <li>Напоминает исполнителю, через 24 ч — РОПу, через 48 ч — директору</li>
+                <li>Утренний дайджест в Telegram: что горит, кто тормозит, где деньги</li>
+              </ul>
+            </div>
+            <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">Правила SLA</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
+          </div>
+
+          <div class="card agent" style="border-style:dashed;background:#fbfcff">
+            <div class="card-b" style="display:flex;flex-direction:column;justify-content:center;height:100%;text-align:center;gap:8px">
+              <div style="font-size:26px">＋</div>
+              <b style="font-size:15px">Добавить агента</b>
+              <p class="small" style="margin:0">«Агент-рекламация» разбирает претензии по качеству и считает статистику по партиям. «Агент-склад» сам предлагает клиенту то, что лежит на складе.</p>
+              <button class="btn sm" style="align-self:center;margin-top:4px" disabled title="Действие доступно при подключении к CRM">Из шаблона</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec"><h2>Живой лог работы агентов</h2><div class="ln"></div><p>то, что видит менеджер в таймлайне сделки</p></div>
+
+        <div class="card">
+          <div class="card-b">
+            <div class="log">
+              <div class="row"><span class="t">09:14</span><span class="who" style="color:#1a5cff">Скаут</span><span class="tx">Найдено 34 компании в СПб и ЛО с парком ≥ 20 ТС, ОКВЭД 49.41 → создано 18 лидов (16 отсеяно: недействующие и дубли)</span></div>
+              <div class="row"><span class="t">09:16</span><span class="who" style="color:#7a5cff">Обогатитель</span><span class="tx">ООО «ТрансЛогистик» (ИНН 7811234567): парк 64 ТС — Volvo FH 12 (31), Scania R440 (22). Найден нач. отдела снабжения. Скор 87/100</span></div>
+              <div class="row"><span class="t">09:16</span><span class="who" style="color:#12b76a">SDR</span><span class="tx">Отправлено письмо №1 → <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="11627f7073516563707f627d7e7678626578723f6364">[email&#160;protected]</a>. Тема: «Баки 700 л под ваш парк Volvo FH — срок 12 дней»</span></div>
+              <div class="row"><span class="t">09:41</span><span class="who" style="color:#12b76a">SDR</span><span class="tx">Прочитано. Ответ: «Нужны 4 бака, 3 уже текут. Цена и срок?» → лид квалифицирован, стадия «Готов к КП»</span></div>
+              <div class="row"><span class="t">09:42</span><span class="who" style="color:#f79009">Продавец</span><span class="tx">Подобрано: бак алюминиевый 700×640×600, аналог OEM 21716466. КП №2026-1184 на 340 000 ₽ (2 из наличия + 2 под заказ, доставка)</span></div>
+              <div class="row"><span class="t">09:43</span><span class="who" style="color:#f04438">Контролёр</span><span class="tx">Создана задача И. Смирнову «Согласовать КП», дедлайн 13:00. Просрочка 3 ч → напоминание, 24 ч → РОП</span></div>
+              <div class="row"><span class="t">09:47</span><span class="who" style="color:#f04438">Контролёр</span><span class="tx">⚠ 11 просроченных задач по сделкам на 812 000 ₽ → дайджест в Telegram РОПу А. Петрову</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LEADS ============ -->
+      <section class="page" id="p-leads">
+        <div class="notice">
+          <div class="ic">◈</div>
+          <p><b>Балл — это формула, а не «мнение ИИ».</b> В карточке видно, из чего он сложился: отрасль, размер парка, регион, сигнал спроса, платёжеспособность. Менеджер понимает, почему лид горячий, и может поправить веса. Порог передачи человеку — 70.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <h3>Лиды, найденные ИИ · ноябрь 2026</h3>
+            <span class="tag">412 всего · в таблице 8</span>
+            <button class="btn sm" style="margin-left:8px" disabled title="Действие доступно при подключении к CRM">Экспорт</button>
+            <button class="btn sm pri" style="margin-left:6px" disabled title="Действие доступно при подключении к CRM">Передать менеджерам</button>
+          </div>
+          <div style="display:flex;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap">
+            <span class="badge b-blue">Все сегменты</span>
+            <span class="badge b-grey">Грузоперевозчики</span>
+            <span class="badge b-grey">Автосервисы</span>
+            <span class="badge b-grey">Дилеры прицепов</span>
+            <span class="badge b-grey">Агрохолдинги</span>
+            <span class="badge b-grey" style="margin-left:auto">Скор: любой</span>
+          </div>
+          <div style="overflow:auto">
+            <table>
+              <thead><tr><th>Компания</th><th>Сегмент</th><th>Парк</th><th>ЛПР / контакт</th><th>Скор</th><th>Сигнал</th><th>Статус</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="b">ООО «ТрансЛогистик»</div><div class="small">ИНН 7811234567 · СПб</div></td>
+                  <td>Грузоперевозки</td><td class="mono">64 ТС</td>
+                  <td>Снабжение<br><span class="small"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4d3e232c2f0d393f2c233e21222a243e39242e633f38">[email&#160;protected]</a></span></td>
+                  <td><div class="score s-hi"><div class="track"><i style="width:87%"></i></div><b>87</b></div></td>
+                  <td><span class="badge b-green">Ответил</span></td><td><span class="badge b-violet">КП отправлено</span></td>
+                  <td><button class="btn sm pri" data-open-page="deal">Открыть пример сделки</button></td>
+                </tr>
+                <tr>
+                  <td><div class="b">АО «СеверТранс»</div><div class="small">ИНН 7802334455 · СПб</div></td>
+                  <td>Грузоперевозки</td><td class="mono">132 ТС</td>
+                  <td>Гл. механик<br><span class="small">+7 921 ***-**-42</span></td>
+                  <td><div class="score s-hi"><div class="track"><i style="width:82%"></i></div><b>82</b></div></td>
+                  <td><span class="badge b-blue">Открыл 3 письма</span></td><td><span class="badge b-blue">В работе</span></td>
+                  <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
+                </tr>
+                <tr>
+                  <td><div class="b">ООО «БалтПетрол Транс»</div><div class="small">ИНН 4705112233 · ЛО</div></td>
+                  <td>Нефтепродукты</td><td class="mono">38 ТС</td>
+                  <td>Директор<br><span class="small">найден в СБИС</span></td>
+                  <td><div class="score s-hi"><div class="track"><i style="width:79%"></i></div><b>79</b></div></td>
+                  <td><span class="badge b-amber">Заходил на сайт</span></td><td><span class="badge b-grey">Не касались</span></td>
+                  <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
+                </tr>
+                <tr>
+                  <td><div class="b">ООО «СЗ Прицеп Сервис»</div><div class="small">ИНН 7806445566 · СПб</div></td>
+                  <td>Дилер прицепов</td><td class="mono">—</td>
+                  <td>Коммерческий<br><span class="small"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7f1451100b1b1a133f0c050f0c510d0a">[email&#160;protected]</a></span></td>
+                  <td><div class="score s-mid"><div class="track"><i style="width:68%"></i></div><b>68</b></div></td>
+                  <td><span class="badge b-green">Ответил</span></td><td><span class="badge b-amber">Согласование цены</span></td>
+                  <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
+                </tr>
+                <tr>
+                  <td><div class="b">ИП Кузнецов А. В.</div><div class="small">ИНН 780112233445 · СПб</div></td>
+                  <td>Автосервис</td><td class="mono">6 постов</td>
+                  <td>Владелец<br><span class="small">Telegram найден</span></td>
+                  <td><div class="score s-mid"><div class="track"><i style="width:61%"></i></div><b>61</b></div></td>
+                  <td><span class="badge b-grey">Нет сигнала</span></td><td><span class="badge b-blue">Касание 2/4</span></td>
+                  <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
+                </tr>
+                <tr>
+                  <td><div class="b">АО «АгроТрейд СЗ»</div><div class="small">ИНН 4712345678 · ЛО</div></td>
+                  <td>Агрохолдинг</td><td class="mono">91 ТС</td>
+                  <td>Отдел закупок<br><span class="small"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4e342f253b3e0e2f293c21633a3c2f2a2b603c3b">[email&#160;protected]</a></span></td>
+                  <td><div class="score s-hi"><div class="track"><i style="width:74%"></i></div><b>74</b></div></td>
+                  <td><span class="badge b-amber">Сезон закупки</span></td><td><span class="badge b-grey">Не касались</span></td>
+                  <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
+                </tr>
+                <tr>
+                  <td><div class="b">ООО «МурманСпецТранс»</div><div class="small">ИНН 5190112233 · Мурманск</div></td>
+                  <td>Грузоперевозки</td><td class="mono">27 ТС</td>
+                  <td>—<br><span class="small">ЛПР не найден</span></td>
+                  <td><div class="score s-lo"><div class="track"><i style="width:44%"></i></div><b>44</b></div></td>
+                  <td><span class="badge b-grey">Нет сигнала</span></td><td><span class="badge b-grey">На паузе</span></td>
+                  <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
+                </tr>
+                <tr>
+                  <td><div class="b">ООО «ПетроТрак»</div><div class="small">ИНН 7803556677 · СПб</div></td>
+                  <td>Грузоперевозки</td><td class="mono">112 ТС</td>
+                  <td>Снабжение<br><span class="small"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ee87808881ae9e8b9a9c819a9c8f85c09c9b">[email&#160;protected]</a></span></td>
+                  <td><div class="score s-mid"><div class="track"><i style="width:66%"></i></div><b>66</b></div></td>
+                  <td><span class="badge b-blue">Скачал прайс</span></td><td><span class="badge b-violet">КП отправлено</span></td>
+                  <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-b" style="border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <span class="small">Из чего балл:</span>
+            <span class="badge b-blue">Отрасль / ОКВЭД · 20</span>
+            <span class="badge b-blue">Размер парка · 25</span>
+            <span class="badge b-blue">Регион и логистика · 15</span>
+            <span class="badge b-blue">Сигнал спроса · 25</span>
+            <span class="badge b-blue">Платёжеспособность · 15</span>
+            <span class="small" style="margin-left:auto">порог передачи менеджеру: 70</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DEAL ============ -->
+      <section class="page" id="p-deal">
+        <div class="notice">
+          <div class="ic">◫</div>
+          <p><b>Агент живёт внутри карточки, а не в отдельном чате.</b> Слева — обычная сделка Битрикс24, справа — панель ассистента: подсказки, следующий шаг, готовое КП. Менеджер не переключает вкладки и ничего не копирует руками — именно поэтому он этим пользуется.</p>
+        </div>
+
+        <div class="grid g2">
+          <div class="card" style="overflow:hidden">
+            <div class="bx-top">
+              <div>
+                <div class="nm">ООО «ТрансЛогистик» · Сделка #1184</div>
+                <div class="sm">Стадия «КП отправлено» · 4-й день в стадии · ответственный И. Смирнов</div>
+              </div>
+              <div class="amt">340 000 ₽</div>
+            </div>
+            <div class="card-b">
+              <div class="frow"><span class="k">Контакт</span><span class="v">Сергей Морозов · нач. снабжения</span><span class="badge b-green" style="margin-left:auto">ЛПР</span></div>
+              <div class="frow"><span class="k">Телефон / e-mail</span><span class="v">+7 921 555-21-08 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e99a87888ba99d9b88879a85868e809a9d808ac79b9c">[email&#160;protected]</a></span></div>
+              <div class="frow"><span class="k">Парк</span><span class="v">64 ТС · Volvo FH 12 (31), Scania R440 (22), прочие (11)</span></div>
+              <div class="frow"><span class="k">Потребность</span><span class="v">4 бака 700 л, 3 текут, замена до конца месяца</span></div>
+              <div class="frow"><span class="k">Состав КП</span><span class="v">2 бака под заказ × 96 000 ₽ + 2 из наличия × 74 000 ₽</span></div>
+              <div class="frow"><span class="k">Сумма / маржа</span><span class="v">340 000 ₽ · маржа 23%</span></div>
+              <div class="frow"><span class="k">Скор лида</span><span class="v"><span class="badge b-green">87 / 100</span></span></div>
+              <div class="frow"><span class="k">Источник</span><span class="v">Найден агентом «Скаут» · Контур.Компас + 2ГИС</span></div>
+              <div class="frow"><span class="k">Следующий шаг</span><span class="v" style="color:var(--red)">Согласовать КП — просрочено на 3 дня</span></div>
+              <div class="frow" style="border:none"><span class="k">Документы</span><span class="v" style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge b-blue">КП №2026-1184.pdf</span><span class="badge b-grey">Спецификация.xlsx</span></span></div>
+            </div>
+          </div>
+
+          <div class="card" style="overflow:hidden">
+            <div class="card-h"><h3>✦ ИИ-ассистент сделки</h3><span class="tag">видит всю карточку</span></div>
+            <div class="card-b">
+              <div class="ai-panel">
+                <div class="sugg">
+                  <div class="h">⚑ Просрочка — предложение действия</div>
+                  <p>КП висит 4 дня без ответа, дедлайн задачи прошёл 3 дня назад. Клиент писал «баки текут» — сезон горячий. Предлагаю короткое сообщение в Telegram + звонок.</p>
+                  <div class="acts"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">Задача на 13:00</button><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Текст в TG</button></div>
+                </div>
+                <div class="sugg">
+                  <div class="h">◇ Апселл</div>
+                  <p>У клиента 22 Scania R440 — под них подходит паллетный ящик из наличия. Добавка к сделке <b>+94 000 ₽</b>, срок 5 дней.</p>
+                  <div class="acts"><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Добавить в КП</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Скрыть</button></div>
+                </div>
+                <div class="sugg">
+                  <div class="h">◈ Аналог Schmitz</div>
+                  <p>Клиент спрашивал корзину запасного колеса на Scania. Есть свой аналог — дешевле оригинала на 34%.</p>
+                  <div class="acts"><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Показать спецификацию</button></div>
+                </div>
+              </div>
+
+              <div class="chat">
+                <div class="msg ai"><div class="mh">ИИ-ассистент</div>Сформировал КП на 4 бака 700×640×600 (аналог OEM 21716466). Итого 340 000 ₽ с доставкой, срок 12 рабочих дней. Отправить?</div>
+                <div class="msg me">Да, но добавь вариант из наличия — он быстрее</div>
+                <div class="msg ai"><div class="mh">ИИ-ассистент</div>Готово: 2 бака под заказ по 96 000 ₽ (12 дней) + 2 из наличия по 74 000 ₽ (отгрузка 2 дня). Итого те же 340 000 ₽, но клиент может закрыть дыры уже на этой неделе. PDF обновлён и прикреплён к сделке.</div>
+              </div>
+              <div class="input">
+                <input placeholder="Например: «сделай вариант дешевле на 8%», «найди ещё 3 компании такого профиля»">
+                <button class="btn pri" aria-label="Отправить сообщение" disabled title="Действие доступно при подключении к CRM">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ALERTS ============ -->
+      <section class="page" id="p-alerts">
+        <div class="notice">
+          <div class="ic">⚑</div>
+          <p><b>Просрочка — это событие в моменте, а не красная цифра в отчёте по пятницам.</b> «Контролёр» сверяет CRM каждые 15 минут и поднимает задачу по лестнице эскалации. Люди перестают быть напоминалкой друг для друга — это первое, что замечают менеджеры уже через неделю.</p>
+        </div>
+
+        <div class="grid g2e">
+          <div class="card">
+            <div class="card-h"><h3>Лестница эскалации</h3><span class="tag">настраивается по типам задач</span></div>
+            <div class="card-b">
+              <div class="esc">
+                <div class="stp"><div class="n n1">1</div><b>+15 минут</b><p>Мягкое напоминание исполнителю: пуш в Битрикс24 и Telegram. Задача помечается «горит».</p></div>
+                <div class="stp"><div class="n n2">2</div><b>+24 часа</b><p>Эскалация РОПу (руководителю отдела продаж): список просрочек, сумма сделок под риском, кто тормозит.</p></div>
+                <div class="stp"><div class="n n3">3</div><b>+48 часов</b><p>Директору: дайджест «деньги под угрозой» и автоматическая смена ответственного по правилу.</p></div>
+              </div>
+              <div class="small" style="margin-top:12px">Отдельные сроки для: первого касания лида (15 мин), ответа на входящую заявку (30 мин), согласования КП (4 раб. часа), счёта на оплату (1 день), рекламации (2 часа).</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><h3>Так это выглядит в Telegram</h3><span class="tag">→ откройте вкладку «Telegram-бот»</span></div>
+            <div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6">
+              <p style="margin:0 0 10px">Дайджест приходит в 09:00, а не по запросу. Внутри — только то, на что можно повлиять сегодня:</p>
+              <div class="mrow"><span>Просрочено задач</span><b style="color:var(--red)">11</b></div>
+              <div class="mrow"><span>Деньги под риском</span><b>812 000 ₽</b></div>
+              <div class="mrow"><span>Не взято в работу лидов</span><b>12</b></div>
+              <div class="mrow"><span>Закрыто агентом без людей</span><b style="color:var(--green)">34</b></div>
+              <p style="margin:12px 0 0"><button class="btn sm pri" onclick="go('tg')">Открыть демо Telegram →</button></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec"><h2>Правила контроля</h2><div class="ln"></div><p>редактируются в интерфейсе, без программиста</p></div>
+
+        <div class="card">
+          <div style="overflow:auto">
+            <table class="rule">
+              <thead><tr><th>Правило</th><th>Условие</th><th>Действие агента</th><th>Кому</th><th>Вкл.</th></tr></thead>
+              <tbody>
+                <tr><td class="b">Просроченная задача</td><td><span class="cond">дедлайн &lt; now</span></td><td>Напомнить, пометить «горит», комментарий в сделку</td><td>Исполнитель</td><td><span class="badge b-green">вкл</span></td></tr>
+                <tr><td class="b">Просрочка 24 ч</td><td><span class="cond">просрочка &gt; 24h И сумма &gt; 100 000 ₽</span></td><td>Эскалация + отчёт по сделке</td><td>РОП</td><td><span class="badge b-green">вкл</span></td></tr>
+                <tr><td class="b">Срок первого касания</td><td><span class="cond">новый лид без касания &gt; 15 мин</span></td><td>Автоназначение менеджеру + пуш</td><td>Менеджер + РОП</td><td><span class="badge b-green">вкл</span></td></tr>
+                <tr><td class="b">Зависшая стадия</td><td><span class="cond">в стадии &gt; 7 дней без активности</span></td><td>Задача «подвинуть сделку» + черновик письма</td><td>Менеджер</td><td><span class="badge b-green">вкл</span></td></tr>
+                <tr><td class="b">Просрочка 48 ч</td><td><span class="cond">просрочка &gt; 48h</span></td><td>Дайджест «деньги под угрозой», смена ответственного</td><td>Директор</td><td><span class="badge b-green">вкл</span></td></tr>
+                <tr><td class="b">Тишина в диалоге</td><td><span class="cond">нет ответа клиента 5 дней</span></td><td>Черновик «догоняющего» письма на согласование</td><td>Менеджер</td><td><span class="badge b-amber">пилот</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TELEGRAM ============ -->
+      <section class="page" id="p-tg">
+        <div class="notice">
+          <div class="ic">✈</div>
+          <p><b>Это рабочий прототип, а не картинка.</b> Все пять чатов слева открываются — у каждого свой диалог. В чате с ботом работает клавиатура: нажмите кнопку, он ответит. Есть светлая и ночная тема.</p>
+        </div>
+
+        <div class="tg-tools">
+          <button class="btn sm" id="tgTheme">🌙 Ночная тема</button>
+          <button class="btn sm" id="tgReset">↺ Сбросить диалоги</button>
+          <span class="small">◀ кликайте по чатам в списке слева · клавиатура бота живая</span>
+        </div>
+
+        <div class="tg-stage">
+          <div class="tg-app" id="tgApp">
+            <aside class="tg-left">
+              <div class="tg-lhead">
+                <div class="tg-burger">☰</div>
+                <div class="tg-search">🔍 Поиск</div>
+              </div>
+              <div class="tg-filters"><span class="on">Все чаты</span><span>Непрочитанные</span><span>Боты</span></div>
+              <div class="tg-list" id="tgList">
+                <div class="tg-item on" data-chat="sla" title="Открыть чат">
+                  <div class="tg-av g1">АБ<span class="bot">✓</span></div>
+                  <div class="tg-mid"><span class="tg-name">АвтоБаки · Контроль SLA</span><span class="tg-prev">🔴 3 дня: КП «ТрансЛогистик» · 340 000 ₽</span></div>
+                  <div class="tg-right2"><span class="tg-time2">09:47</span><span class="tg-unread">2</span></div>
+                </div>
+                <div class="tg-item" data-chat="rop" title="Открыть чат">
+                  <div class="tg-av g2">РП</div>
+                  <div class="tg-mid"><span class="tg-name">РОП · Продажи</span><span class="tg-prev">Петров: Орлова взяла 12 лидов, задачи перекинул</span></div>
+                  <div class="tg-right2"><span class="tg-time2">09:41</span><span class="tg-unread">5</span></div>
+                </div>
+                <div class="tg-item" data-chat="smirnov" title="Открыть чат">
+                  <div class="tg-av g3">ИС</div>
+                  <div class="tg-mid"><span class="tg-name">И. Смирнов</span><span class="tg-prev">понял, до 12:30</span></div>
+                  <div class="tg-right2"><span class="tg-time2">09:12</span></div>
+                </div>
+                <div class="tg-item" data-chat="scout" title="Открыть чат">
+                  <div class="tg-av g4">СК<span class="bot">✓</span></div>
+                  <div class="tg-mid"><span class="tg-name">Агент Скаут</span><span class="tg-prev">За ночь собрано 34 новые компании</span></div>
+                  <div class="tg-right2"><span class="tg-time2">09:15</span></div>
+                </div>
+                <div class="tg-item" data-chat="kravets" title="Открыть чат">
+                  <div class="tg-av g5">АК</div>
+                  <div class="tg-mid"><span class="tg-name">А. Кравец</span><span class="tg-prev">жду счёт до пятницы</span></div>
+                  <div class="tg-right2"><span class="tg-time2">17:46</span><span class="tg-unread">1</span></div>
+                </div>
+              </div>
+            </aside>
+
+            <main class="tg-chat">
+              <div class="tg-chead">
+                <div class="tg-av g1" id="tgHeadAv">АБ</div>
+                <div>
+                  <div class="nm" id="tgHeadName">АвтоБаки · Контроль SLA</div>
+                  <div class="stt" id="tgHeadSub">бот · подключён к Битрикс24</div>
+                </div>
+                <div class="tools"><span>🔍</span><span>⋮</span></div>
+              </div>
+              <div class="tg-msgs" id="tgMsgs"></div>
+              <div class="tg-kb" id="tgKb"><div class="grid2" id="tgKbGrid"></div></div>
+              <div class="tg-input">
+                <span class="ic">😊</span>
+                <input placeholder="Написать сообщение…" disabled>
+                <span class="ic">📎</span>
+              </div>
+            </main>
+          </div>
+
+          <div>
+            <div class="tg-phone">
+              <div class="screen">
+                <div class="notch"><span>9:41</span><span>▮▮▮ ⌁</span></div>
+                <div class="ph-head">
+                  <div class="tg-av g1">АБ</div>
+                  <div><div class="nm">Контроль SLA</div><div class="stt">бот</div></div>
+                </div>
+                <div class="ph-body">
+                  <div class="tg-b">🔴 <b>3 дня</b> — КП «ТрансЛогистик»<span class="line"></span>340 000 ₽ · И. Смирнов<span class="tm">09:01</span></div>
+                  <div class="tg-b out">Напомни ему<span class="tm">09:12<span class="ck">✓✓</span></span></div>
+                  <div class="tg-b">✅ Напоминание отправлено<span class="tm">09:12</span></div>
+                </div>
+                <div class="ph-kb">
+                  <div>📊 Дайджест</div><div>⚑ Просрочки</div>
+                  <div>🆕 Лиды</div><div>📄 КП</div>
+                </div>
+                <div class="ph-in">Написать сообщение…</div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:14px">
+              <div class="card-h"><h3>Что можно открыть</h3></div>
+              <div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6">
+                ● <b>Контроль SLA</b> — бот с дайджестом и кнопками<br>
+                ● <b>РОП · Продажи</b> — групповой чат, распределение лидов<br>
+                ● <b>И. Смирнов</b> — личный диалог с менеджером<br>
+                ● <b>Агент Скаут</b> — отчёт о собранной базе<br>
+                ● <b>А. Кравец</b> — переписка по счёту
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec"><h2>Что показывает каждый экран</h2><div class="ln"></div><p>каждая строка — под конкретное действие</p></div>
+        <div class="grid g3">
+          <div class="card"><div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6"><b>Проблема, а не список.</b> «Горит 3 дня · 340 000 ₽ · Смирнов» — сразу видно, кто, сколько и почему это важно. Список из 11 задач без сумм никто не читает.</div></div>
+          <div class="card"><div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6"><b>Ответ текстом.</b> «Напомни и перекинь 12 лидов» — агент понял и выполнил в CRM. Это и есть «ИИ-агент», а не просто бот с кнопками.</div></div>
+          <div class="card"><div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6"><b>Отчёт файлом.</b> PDF-дайджест можно переслать собственнику или обсудить на планёрке — без доступа к CRM.</div></div>
+        </div>
+      </section>
+
+      <!-- ============ GUIDE ============ -->
+      <section class="page" id="p-guide">
+        <div class="notice">
+          <div class="ic">📖</div>
+          <p><b>Шпаргалка для показа.</b> По каждому экрану: что это, что с ним делают в понедельник утром и одной фразой — как объяснить вслух. Порядок карточек = порядок показа, 6 минут на всё.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-h"><h3>Словарь: если спросят «а что это значит»</h3><span class="tag">12 слов, которых лучше не говорить без расшифровки</span></div>
+          <div class="card-b">
+            <div class="gloss">
+              <div><b>Лид</b>Компания или человек, с которым потенциально можно работать. Ещё не клиент.</div>
+              <div><b>ЛПР</b>Лицо, принимающее решение. Тот, кто подписывает счёт, а не просто «интересовался».</div>
+              <div><b>Скор (балл)</b>Оценка 0–100, насколько лид похож на вашего клиента. Считается по формуле, а не на глаз.</div>
+              <div><b>Воронка</b>Путь от первого касания до оплаты, разбитый на стадии. В Битрикс24 это стадии сделки.</div>
+              <div><b>Конверсия</b>Сколько процентов перешло с одного шага на следующий. Главная цифра здоровья канала.</div>
+              <div><b>SLA</b>Срок, за который обязаны отреагировать. У нас: 15 минут на первое касание лида.</div>
+              <div><b>CAC / стоимость лида</b>Сколько денег потратили, чтобы получить один лид или одного клиента.</div>
+              <div><b>Маржа</b>Что остаётся от цены после себестоимости. 23% — значит с 340 тыс ₽ остаётся ≈78 тыс ₽.</div>
+              <div><b>Эскалация</b>Передача просроченной задачи на уровень выше: менеджер → РОП → директор.</div>
+              <div><b>РОП</b>Руководитель отдела продаж. Тот, кто получает второе уведомление.</div>
+              <div><b>Аутрич</b>Первое письмо или сообщение незнакомой компании. Холодный контакт.</div>
+              <div><b>КП</b>Коммерческое предложение. Документ с ценой и сроком, который уходит клиенту.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <div class="card-h"><h3>Сценарий показа за 6 минут</h3><span class="tag">не показывайте всё подряд</span></div>
+            <div class="card-b">
+              <div class="g-step"><div class="n">1</div><div><b>30 секунд — проблема</b><p>«Менеджеры ищут клиентов вручную и забывают задачи. Лиды приходят быстрее, чем их успевают обрабатывать».</p></div></div>
+              <div class="g-step"><div class="n">2</div><div><b>2 минуты — дашборд</b><p>Показываете только 3 цифры: 412 лидов, 5,1% в оплату, 11 просрочек. Остальное не трогаете — утонете в деталях.</p></div></div>
+              <div class="g-step"><div class="n">3</div><div><b>1 минута — Telegram</b><p>Даёте человеку нажать кнопку и переключить чат. Это самый сильный момент показа: заказчик трогает руками.</p></div></div>
+              <div class="g-step"><div class="n">4</div><div><b>1,5 минуты — карточка сделки</b><p>«Агент не в отдельном чате, он внутри CRM. Менеджер ничего не копирует».</p></div></div>
+              <div class="g-step"><div class="n">5</div><div><b>1 минута — этапы и деньги</b><p>3 недели до первого результата, от 780 тыс ₽. Не обещайте «всё сразу» — это читается как неопытность.</p></div></div>
+              <div class="g-step"><div class="n">6</div><div><b>Финал — вопрос</b><p>«С чего начнём: с контроля просрочек или со сбора базы? Оба варианта дают эффект за 2–3 недели».</p></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><h3>Если спросят</h3><span class="tag">готовые ответы</span></div>
+            <div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6">
+              <p style="margin:0 0 10px"><b>«А менеджеры не будут против?»</b><br>Агент не отбирает сделки и не ставит оценки. Он снимает рутину: поиск, первое письмо, сборку КП. Бонусы считаются как раньше, но сделок в воронке больше.</p>
+              <p style="margin:0 0 10px"><b>«Данные не утекут?»</b><br>Всё на вашем сервере (n8n self-hosted), модель вызывается по API без обучения на ваших данных. Персональные данные — только корпоративные контакты, хранение в РФ.</p>
+              <p style="margin:0 0 10px"><b>«А если ИИ ошибётся?»</b><br>Цены и скидки утверждает человек. Агент готовит черновик, а не отправляет договор. Любое действие логируется и откатывается.</p>
+              <p style="margin:0"><b>«Сколько это стоит в месяц?»</b><br>15–35 тыс ₽ на модель и данные плюс поддержка 40–70 тыс ₽. Один закрытый бак 700 л окупает месяц работы.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec"><h2>Экран за экраном</h2><div class="ln"></div><p>что это и что с этим делать</p></div>
+
+        <div class="grid g2e">
+          <div class="card gcard">
+            <div class="gh"><div class="num">ЭКРАН 1</div><h4>Дашборд руководителя</h4></div>
+            <div class="gb">
+              <span class="lb">Что это</span>
+              <p>Одна страница с ответом на вопрос «где деньги и что мешает». Сверху — четыре цифры здоровья канала, в середине — воронка, ниже — что делать прямо сейчас.</p>
+              <span class="lb">Что делать (понедельник, 9:00)</span>
+              <p>Строго по порядку: блок «Просрочено» → узкое место воронки → деньги. Никогда наоборот — красивые графики не спасают сделки.</p>
+              <span class="lb">Кто смотрит</span>
+              <p>Собственник и РОП. Менеджеру дашборд не нужен — ему нужен его список задач.</p>
+              <div class="quote">«Одна страница вместо трёх отчётов: где мы теряем деньги и кто это тормозит».</div>
+            </div>
+          </div>
+
+          <div class="card gcard">
+            <div class="gh"><div class="num">ЭКРАН 2</div><h4>ИИ-агенты</h4></div>
+            <div class="gb">
+              <span class="lb">Что это</span>
+              <p>Пять роботов, у каждого свой участок: найти, обогатить, написать, подобрать, проконтролировать. Видно, сколько каждый сделал и не сломался ли он.</p>
+              <span class="lb">Что делать</span>
+              <p>Раз в неделю проверять метрики и лимиты. Нажимать «Лог», когда цифры просели. Настраивать веса и тексты касаний вместе с РОПом.</p>
+              <span class="lb">Главная мысль</span>
+              <p>Это не «один умный ассистент», а конвейер. Поэтому он предсказуем и чинится по частям.</p>
+              <div class="quote">«Пять сотрудников, которые не болеют и не уходят в отпуск. Каждый со своей зоной».</div>
+            </div>
+          </div>
+
+          <div class="card gcard">
+            <div class="gh"><div class="num">ЭКРАН 3</div><h4>Лиды и скоринг</h4></div>
+            <div class="gb">
+              <span class="lb">Что это</span>
+              <p>Список компаний, найденных ИИ: ИНН, парк техники, контакт ЛПР и балл 0–100 по открытой формуле.</p>
+              <span class="lb">Что делать</span>
+              <p>Менеджер берёт лиды от 70 и начинает с них. Всё, что ниже — в прогрев, а не в обзвон. Порог поднимается, если телефон перегружен.</p>
+              <span class="lb">Зачем прозрачность</span>
+              <p>Менеджеры не верят «чёрному ящику». Когда видно, что балл дали за парк 132 ТС и заход на сайт — с этим спорят, но этим пользуются.</p>
+              <div class="quote">«Мы не гадаем, кому звонить. Есть список с обоснованием по каждой компании».</div>
+            </div>
+          </div>
+
+          <div class="card gcard">
+            <div class="gh"><div class="num">ЭКРАН 4</div><h4>Карточка сделки + ИИ</h4></div>
+            <div class="gb">
+              <span class="lb">Что это</span>
+              <p>Привычная сделка Битрикс24 плюс панель справа: следующий шаг, готовое КП, идея допродажи, ответы на возражения.</p>
+              <span class="lb">Что делать</span>
+              <p>Менеджер читает подсказку и жмёт кнопку. Всё, что касается цены — только после подтверждения человеком.</p>
+              <span class="lb">Почему внутри CRM</span>
+              <p>Отдельный «чат с ИИ» умирает через две недели: туда забывают заходить. Внутри карточки — не забывают.</p>
+              <div class="quote">«Агент сидит там, где менеджер и так работает. Ничего нового учить не надо».</div>
+            </div>
+          </div>
+
+          <div class="card gcard">
+            <div class="gh"><div class="num">ЭКРАН 5</div><h4>Просрочки и SLA</h4></div>
+            <div class="gb">
+              <span class="lb">Что это</span>
+              <p>Правила, по которым задачи не умирают: 15 минут — напоминание исполнителю, 24 часа — РОПу, 48 часов — директору.</p>
+              <span class="lb">Что делать</span>
+              <p>Настроить сроки один раз под свои процессы. Дальше не трогать, только читать эскалации.</p>
+              <span class="lb">Что меняется</span>
+              <p>Исчезает роль надзирателя: раньше РОП вручную проверял 200 задач, теперь получает 11 горящих.</p>
+              <div class="quote">«Контроль перестаёт быть чьей-то работой. Он становится фоном».</div>
+            </div>
+          </div>
+
+          <div class="card gcard">
+            <div class="gh"><div class="num">ЭКРАН 6</div><h4>Telegram-бот</h4></div>
+            <div class="gb">
+              <span class="lb">Что это</span>
+              <p>Настоящий интерфейс мессенджера с пятью чатами: бот, групповой чат РОПа, личные диалоги. Утренний дайджест и кнопки действий.</p>
+              <span class="lb">Что делать</span>
+              <p>Руководитель утром читает 5 строк и жмёт 1–2 кнопки. Остальное время бот молчит и не спамит.</p>
+              <span class="lb">Кому</span>
+              <p>РОП и директор — дайджест. Менеджерам — только персональные напоминания.</p>
+              <div class="quote">«Уведомление, которое реально прочитают — потому что оно там, где человек и так сидит».</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ARCH ============ -->
+      <section class="page" id="p-arch">
+        <div class="notice">
+          <div class="ic">⌗</div>
+          <p><b>Битрикс24 остаётся системой правды.</b> Агенты — внешний слой (n8n + LLM), который читает и пишет в CRM через REST API. Ничего не переносим: лиды, сделки, задачи и отчёты живут там же, где сейчас, просто наполняются сами.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Схема решения</h3><span class="tag">поток данных</span></div>
+          <div class="card-b">
+            <div class="arch">
+              <div class="lbox" style="border-color:rgba(26,92,255,.25);background:linear-gradient(120deg,#f8fbff,#f2f7ff)">
+                <div class="lt">1 · Источники лидов</div>
+                <div class="pill-row">
+                  <span class="kbd">Контур.Компас / СБИС (API)</span><span class="kbd">2ГИС</span><span class="kbd">сайт avto-baki.ru</span>
+                  <span class="kbd">почта sales@</span><span class="kbd">звонки 8-800</span><span class="kbd">Telegram</span><span class="kbd">отраслевые каталоги</span>
+                </div>
+              </div>
+              <div class="arw">↓</div>
+              <div class="lbox" style="border-color:rgba(122,92,255,.25);background:linear-gradient(120deg,#faf8ff,#f5f2ff)">
+                <div class="lt">2 · Слой ИИ-агентов (n8n · свой сервер)</div>
+                <div class="pill-row">
+                  <span class="kbd">Скаут</span><span class="kbd">Обогатитель</span><span class="kbd">SDR</span><span class="kbd">Продавец</span><span class="kbd">Контролёр</span>
+                </div>
+                <p style="margin-top:8px">LLM по API + поиск по каталогу, прайсам и техдокам. Каждый агент — отдельный воркфлоу со своими логами, лимитами и «стоп-краном».</p>
+              </div>
+              <div class="arw">↓</div>
+              <div class="lbox" style="border-color:rgba(47,199,247,.4);background:linear-gradient(120deg,#f6fdff,#eefaff)">
+                <div class="lt">3 · Битрикс24 — система правды</div>
+                <div class="pill-row">
+                  <span class="kbd">CRM: лиды, сделки, контакты</span><span class="kbd">Задачи и дела</span><span class="kbd">Роботы и БП</span><span class="kbd">REST API + вебхуки</span><span class="kbd">1С: счета и оплаты</span>
+                </div>
+              </div>
+              <div class="arw">↓</div>
+              <div class="layer">
+                <div class="lbox" style="border-color:rgba(18,183,106,.3);background:linear-gradient(120deg,#f6fffb,#effcf6)">
+                  <div class="lt">4 · Дашборд</div>
+                  <b>BI-панель в Битрикс24</b>
+                  <p>Два варианта: быстро — «BI Конструктор» и отчёты портала; красиво — локальное приложение с OAuth и своими экранами, как в макете.</p>
+                </div>
+                <div class="lbox" style="border-color:rgba(240,68,56,.28);background:linear-gradient(120deg,#fffafa,#fff4f3)">
+                  <div class="lt">5 · Уведомления</div>
+                  <b>Telegram-бот + пуш Битрикс24</b>
+                  <p>Мгновенные алерты и утренний дайджест, эскалация по лестнице. Почта — резерв для тех, кто без мессенджера.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g3" style="margin-top:16px">
+          <div class="card">
+            <div class="card-h"><h3>Стек</h3></div>
+            <div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.7">
+              <b>Оркестрация:</b> n8n (self-hosted)<br>
+              <b>Мозги:</b> LLM API + поиск по каталогу (pgvector)<br>
+              <b>Сбор данных:</b> официальные API + Python<br>
+              <b>CRM:</b> Битрикс24 REST, вебхуки, роботы<br>
+              <b>Дашборд:</b> приложение в портале или BI Конструктор<br>
+              <b>Уведомления:</b> Telegram Bot API, пуш портала
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Что это даёт</h3></div>
+            <div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.7">
+              ● Менеджеры не ищут клиентов — только закрывают диалоги<br>
+              ● Заявка обрабатывается за минуты, а не часы<br>
+              ● КП готовится 40 секунд вместо 40 минут<br>
+              ● Ни одна задача не «умирает» — её видно всем<br>
+              ● Руководитель видит цифры, а не спрашивает в чате
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Гигиена и риски</h3></div>
+            <div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.7">
+              ● Персональные данные — из легальных источников, хранение в РФ (152-ФЗ)<br>
+              ● Пишем на корпоративные адреса (snab@, zakup@), не на личные<br>
+              ● Лимит касаний на компанию, стоп-лист, отписка в один клик<br>
+              ● Любое действие агента логируется и откатывается<br>
+              ● Цены и скидки утверждает человек
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PLAN ============ -->
+      <section class="page" id="p-plan">
+        <div class="notice">
+          <div class="ic">◷</div>
+          <p><b>Запуск итерациями: сначала деньги, потом красота.</b> Через 3 недели уже идут лиды и работает контроль просрочек. Дашборд и «Продавец» подключаются, когда есть поток — чтобы строить аналитику по реальным данным, а не по воздуху.</p>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <div class="card-h"><h3>Этапы</h3><span class="tag">6–8 недель до полного контура</span></div>
+            <div class="card-b">
+              <div class="tl">
+                <div class="it"><div class="wk">Этап 0 · 2–4 дня</div><h5>Аудит и настройка CRM</h5><p>Чистим воронки и стадии, обязательные поля, права. Фиксируем портрет клиента и формулу балла вместе с РОПом. Без этого любой ИИ утонет в грязных данных.</p></div>
+                <div class="it"><div class="wk">Этап 1 · 2 недели</div><h5>«Скаут» + «Обогатитель» + скоринг</h5><p>Первые 300–500 целевых компаний в CRM с ИНН, парком и контактами ЛПР. Настраиваем валидацию и дедупликацию.</p></div>
+                <div class="it"><div class="wk">Этап 2 · 2 недели</div><h5>«SDR» + «Контролёр» + Telegram-бот</h5><p>Сценарии касаний в почте и Telegram, ответы на типовые вопросы, передача горячих лидов. Параллельно — сроки и просрочки: самое дешёвое и самое заметное улучшение.</p></div>
+                <div class="it"><div class="wk">Этап 3 · 2 недели</div><h5>«Продавец»: поиск по каталогу, подбор, КП</h5><p>Загружаем каталог, прайсы, техдоки и историю сделок. Агент учится подбирать по марке и VIN и собирать КП в PDF.</p></div>
+                <div class="it"><div class="wk">Этап 4 · 1–2 недели</div><h5>Дашборд и обучение команды</h5><p>BI-панель в Битрикс24, регламент работы с агентами, обучение менеджеров, метрики успеха на первый месяц.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-h"><h3>Ориентир по бюджету</h3><span class="tag">демо-оценка</span></div>
+              <div class="card-b">
+                <div class="mrow"><span>Аудит + настройка CRM</span><b>60–90 тыс ₽</b></div>
+                <div class="mrow"><span>Скаут + Обогатитель + скоринг</span><b>180–260 тыс ₽</b></div>
+                <div class="mrow"><span>SDR + Контролёр + Telegram-бот</span><b>200–300 тыс ₽</b></div>
+                <div class="mrow"><span>Продавец (подбор и КП)</span><b>220–320 тыс ₽</b></div>
+                <div class="mrow"><span>Дашборд в Битрикс24</span><b>120–180 тыс ₽</b></div>
+                <div class="mrow" style="border:none"><span>Поддержка и доработки</span><b>40–70 тыс ₽ / мес</b></div>
+                <div class="price" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+                  Итого запуск: <b>от 780 тыс до 1,15 млн ₽</b><br>
+                  <span class="small">Модель и данные: 15–35 тыс ₽ / мес при вашем объёме</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <div class="card-h"><h3>Как понять, что сработало</h3></div>
+              <div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.75">
+                ● 120–150 валидных B2B-лидов в месяц без ручного поиска<br>
+                ● Первое касание ≤ 15 минут<br>
+                ● Просрочек ≤ 20% от созданных задач<br>
+                ● ≥ 30% сделок в воронке с ИИ-источником<br>
+                ● Минус 8–10 часов рутины в неделю на менеджера
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REVIEW ============ -->
+      <section class="page" id="p-review">
+        <div class="notice" style="background:linear-gradient(100deg,rgba(240,68,56,.06),rgba(247,144,9,.06));border-color:rgba(240,68,56,.16)">
+          <div class="ic">✎</div>
+          <p><b>Честный разбор.</b> Ниже — что было слабо или неправдой в предыдущих версиях и что исправлено. Полезно и для показа: заказчик видит, что вы считаете цифры, а не рисуете красивые картинки.</p>
+        </div>
+
+        <div class="grid g2e">
+          <div class="card">
+            <div class="card-h"><h3>Ошибки, которые были (исправлены)</h3></div>
+            <div class="card-b">
+              <div class="rw"><div class="ic bad">1</div><div><b>Цифры не сходились между собой</b><p>Было: конверсия 14,2% при 21 оплате из 412 лидов и выручка 4,7 млн при чеке 186 тыс. Любой финдир ловит это за 10 секунд — и дальше не верит ничему.</p><span class="fix">Теперь: 412 → 168 → 127 → 41 → 21, конверсия 5,1%, 21 × 186 тыс = 3,9 млн ₽.</span></div></div>
+              <div class="rw"><div class="ic bad">2</div><div><b>Нереалистичная цена бака</b><p>Было: бак 700 л за 121 500 ₽ — рынок 70–100 тыс, клиент ушёл бы к конкуренту.</p><span class="fix">Теперь: 96 000 ₽ под заказ, 74 000 ₽ из наличия, сделка 340 000 ₽ за 4 шт.</span></div></div>
+              <div class="rw"><div class="ic bad">3</div><div><b>412 лидов в месяц неподъёмны</b><p>На 3–4 менеджеров это 100+ лидов на человека: половина сгорит без касания, и виноват будет «ИИ, который навалил мусора».</p><span class="fix">Теперь: в целях пилота 120–150 лидов/мес, масштабирование до 400+ при расширении штата.</span></div></div>
+              <div class="rw"><div class="ic bad">4</div><div><b>«Агент пишет в WhatsApp» — так нельзя</b><p>WhatsApp Business API требует шаблонов на модерации Meta, платного номера и согласия. Холодная рассылка = блокировка номера.</p><span class="fix">Теперь: основные каналы — почта и Telegram, WhatsApp только для ответивших.</span></div></div>
+              <div class="rw"><div class="ic bad">5</div><div><b>Парсинг «всё подряд»</b><p>АТИ, Avito, 2ГИС «как есть» — нарушение пользовательских соглашений и риск блокировок.</p><span class="fix">Теперь: официальные API (Контур.Компас, СБИС), лимиты, легальные источники.</span></div></div>
+              <div class="rw"><div class="ic bad">6</div><div><b>Балл «ИИ решил» без объяснения</b><p>Менеджеры не верят чёрному ящику и саботируют такие списки.</p><span class="fix">Теперь: формула с весами (20/25/15/25/15) видна в карточке, порог 70 настраивается.</span></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><h3>Что добавлено, чтобы было понятнее</h3></div>
+            <div class="card-b">
+              <div class="rw"><div class="ic good">✓</div><div><b>Все пять чатов в Telegram работают</b><p>Были декорацией — открывался только центральный. Теперь у бота, группы РОПа и личных диалогов своё содержимое, а непрочитанные сбрасываются.</p></div></div>
+              <div class="rw"><div class="ic good">✓</div><div><b>Пояснения включены по умолчанию</b><p>Синие плашки стоят прямо на блоках дашборда: зачем блок и что с ним делать. Кнопка в шапке убирает их для показа «как в жизни».</p></div></div>
+              <div class="rw"><div class="ic good">✓</div><div><b>Блок «Как пользоваться: 2 минуты утром»</b><p>Порядок чтения и легенда цветов. Раньше это приходилось объяснять голосом.</p></div></div>
+              <div class="rw"><div class="ic good">✓</div><div><b>Словарь на 12 терминов</b><p>SLA, CAC, ЛПР, скоринг, аутрич — на случай «а что это значит» на презентации.</p></div></div>
+              <div class="rw"><div class="ic good">✓</div><div><b>Единицы измерения и подписи</b><p>«11 задач», «168 из 412», «3,9 млн ₽» — больше не нужно догадываться, чего именно 412.</p></div></div>
+              <div class="rw"><div class="ic good">✓</div><div><b>Экономика канала</b><p>Появились стоимость лида (315 ₽ против 890 ₽ у обзвона) и выручка от ИИ-канала — без этого бюджет на ИИ защитить невозможно.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec"><h2>Проверка на реальность</h2><div class="ln"></div><p>что в макете — демо, а что будет в жизни</p></div>
+
+        <div class="card">
+          <div style="overflow:auto">
+            <table>
+              <thead><tr><th>Параметр</th><th>В макете</th><th>Реально в пилоте</th><th>От чего зависит</th></tr></thead>
+              <tbody>
+                <tr><td class="b">Лидов в месяц</td><td class="mono">412</td><td class="mono">120–150</td><td>Размер фильтра по клиенту и число менеджеров</td></tr>
+                <tr><td class="b">Доля ответивших на холодное письмо</td><td class="mono">31%</td><td class="mono">8–20%</td><td>Качество базы, персонализация, репутация домена</td></tr>
+                <tr><td class="b">Конверсия лид → оплата</td><td class="mono">5,1%</td><td class="mono">2–6%</td><td>Оффер и цена против конкурентов, скорость ответа</td></tr>
+                <tr><td class="b">Срок до первого эффекта</td><td class="mono">3 нед.</td><td class="mono">3–4 нед.</td><td>Чистота CRM на старте, доступы к API</td></tr>
+                <tr><td class="b">Просрочки после контроля</td><td class="mono">−64%</td><td class="mono">−40…60%</td><td>Готовность РОПа реально эскалировать</td></tr>
+                <tr><td class="b">Стоимость лида</td><td class="mono">315 ₽</td><td class="mono">250–600 ₽</td><td>Тарифы API данных, объём модели, доля ручной проверки</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-b" style="border-top:1px solid var(--line);font-size:15px;color:#4a5a75">
+            Эти диапазоны — не отговорка, а инструмент переговоров: в договоре фиксируем не «412 лидов», а «не менее 120 валидных лидов в месяц с заполненным ИНН и контактом ЛПР». Такое обещание можно выполнить и проверить.
+          </div>
+        </div>
+
+        <div class="grid g3" style="margin-top:16px">
+          <div class="card"><div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6"><b>Что доработать дальше</b><br>1. Экран «Мой день» для менеджера — только его задачи и звонки.<br>2. Связка с 1С: оплата прилетает в сделку автоматически.<br>3. Агент на входящие звонки — расшифровка и автозаполнение карточки.</div></div>
+          <div class="card"><div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6"><b>Риски, которые надо проговорить</b><br>● Менеджеры могут саботировать — нужен приказ и мотивация за обработку ИИ-лидов.<br>● Домен и номер прогреваем постепенно.<br>● Каталог и цены придётся поддерживать в актуальном виде.</div></div>
+          <div class="card"><div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6"><b>Что нужно от вас</b><br>● Доступ администратора к Битрикс24.<br>● Прайс и каталог в структурированном виде.<br>● 2 часа времени РОПа на настройку балла.<br>● Домен под рассылки (или поддомен).</div></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ---------- NAV ---------- */
+var titles = {
+  dash:["Обзор продаж","Прототип для Битрикс24 · демоданные"],
+  agents:["ИИ-агенты","Пять агентов: поиск, обогащение, аутрич, продажи, контроль"],
+  leads:["Лиды и скоринг","Кого нашёл ИИ и почему это горячо"],
+  deal:["Карточка сделки + ИИ-ассистент","Агент внутри обычной сделки Битрикс24"],
+  alerts:["Просрочки и SLA","Правила, эскалация и уведомления"],
+  tg:["Telegram-бот","Пять чатов · интерактив · две темы"],
+  guide:["Гид для презентации","Что это, что делать и что говорить"],
+  arch:["Архитектура решения","Как всё связано и на чём собрано"],
+  plan:["Этапы и стоимость","План запуска итерациями · демо-оценка"],
+  review:["Правки и риски","Найденные ошибки, что исправлено, проверка на реальность"]
+};
+function go(p){
+  var link = document.querySelector('.nav a[data-page="'+p+'"]');
+  if(link) link.click();
+}
+document.querySelectorAll('.nav a[data-page]').forEach(function(a){
+  a.addEventListener('click', function(event){
+    event.preventDefault();
+    var p = a.getAttribute('data-page');
+    document.querySelectorAll('.nav a').forEach(function(x){
+      x.classList.remove('on');
+      x.removeAttribute('aria-current');
+    });
+    a.classList.add('on');
+    a.setAttribute('aria-current', 'page');
+    setMenu(false);
+    document.querySelectorAll('.page').forEach(function(s){s.classList.remove('on')});
+    var pg = document.getElementById('p-'+p); if(pg) pg.classList.add('on');
+    if(titles[p]){ document.getElementById('ttl').textContent = titles[p][0]; document.getElementById('stl').textContent = titles[p][1]; }
+    window.scrollTo({top:0,behavior:'instant'});
+    if(p==='tg'){ setTimeout(function(){ tgScroll(); }, 60); }
+  });
+});
+
+var menu = document.getElementById('menuToggle');
+function setMenu(open){
+  document.body.classList.toggle('nav-open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.addEventListener('click', function(){ setMenu(menu.getAttribute('aria-expanded') !== 'true'); });
+document.addEventListener('keydown', function(event){
+  if(event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true'){
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.querySelectorAll('[data-open-page]').forEach(function(button){
+  button.addEventListener('click', function(){
+    go(button.dataset.openPage);
+    document.getElementById('ttl').focus({preventScroll:true});
+  });
+});
+
+/* ---------- ANNOTATION ---------- */
+var btn = document.getElementById('annoBtn');
+btn.addEventListener('click', function(){
+  document.body.classList.toggle('annot');
+  var on = document.body.classList.contains('annot');
+  btn.classList.toggle('on', on);
+  btn.setAttribute('aria-pressed', String(on));
+  btn.textContent = on ? 'Скрыть пояснения' : 'Пояснения';
+});
+
+/* ---------- FUNNEL ---------- */
+var funnelData = [
+  {n:'Найдено и проверено ИИ', v:412, c:'linear-gradient(90deg,#1a5cff,#5b8cff)'},
+  {n:'Прошли скоринг ≥ 70', v:168, c:'linear-gradient(90deg,#2f6fff,#7aa2ff)'},
+  {n:'Ответили (диалог с ЛПР)', v:127, c:'linear-gradient(90deg,#2fc7f7,#69dcff)'},
+  {n:'КП отправлено', v:41, c:'linear-gradient(90deg,#f79009,#fbbf24)'},
+  {n:'Оплата / отгрузка', v:21, c:'linear-gradient(90deg,#12b76a,#4ade80)'}
+];
+var maxV = funnelData[0].v, fhtml = '';
+funnelData.forEach(function(d,i){
+  var w = Math.max(18, d.v/maxV*100);
+  var conv = i===0 ? '' : ' · '+Math.round(d.v/funnelData[i-1].v*100)+'%';
+  fhtml += '<div style="margin-bottom:11px"><div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px">'
+        + '<span style="color:#3b4a63;font-weight:600">'+d.n+'</span>'
+        + '<span style="font-variant-numeric:tabular-nums"><b>'+d.v+'</b><span style="color:#94a3b8">'+conv+'</span></span></div>'
+        + '<div style="height:26px;background:#f1f5fb;border-radius:8px;overflow:hidden">'
+        + '<div style="width:'+w+'%;height:100%;border-radius:8px;background:'+d.c+'"></div></div></div>';
+});
+document.getElementById('funnel').innerHTML = fhtml;
+
+/* ---------- FEED ---------- */
+var feedData = [
+  {i:'⌕', bg:'rgba(26,92,255,.1)', c:'#1a5cff', t:'«Скаут» нашёл 34 компании с парком ≥ 20 ТС в СПб и ЛО', tm:'09:14 · сегодня'},
+  {i:'✉', bg:'rgba(18,183,106,.12)', c:'#077a4a', t:'«SDR» отправил 68 писем, 19 открытий за час', tm:'09:16 · сегодня'},
+  {i:'◈', bg:'rgba(122,92,255,.12)', c:'#5334cc', t:'«Обогатитель» дозаполнил 41 карточку: ИНН, парк, ЛПР', tm:'09:16 · сегодня'},
+  {i:'⚑', bg:'rgba(240,68,56,.1)', c:'#b32318', t:'«Контролёр»: 11 просрочек на 812 000 ₽ → эскалация РОПу', tm:'09:47 · сегодня'},
+  {i:'◫', bg:'rgba(247,144,9,.14)', c:'#a35c00', t:'«Продавец» сформировал 6 КП по подбору из каталога', tm:'10:02 · сегодня'},
+  {i:'✓', bg:'rgba(18,183,106,.12)', c:'#077a4a', t:'«БалтПетрол Транс» квалифицирован: заход на сайт + запрос прайса', tm:'10:15 · сегодня'}
+];
+var fh = '';
+feedData.forEach(function(f){
+  fh += '<div class="feed"><div class="fi" style="background:'+f.bg+';color:'+f.c+'">'+f.i+'</div>'
+      + '<div><p>'+f.t+'</p><div class="tm">'+f.tm+'</div></div></div>';
+});
+document.getElementById('feed').innerHTML = fh;
+
+/* ---------- TELEGRAM: пять живых чатов ---------- */
+var TG = {
+  sla:{
+    name:'АвтоБаки · Контроль SLA', sub:'бот · подключён к Битрикс24', av:'АБ', g:'g1',
+    day:'6 декабря 2026', svc:'Бот получил доступ к CRM и Задачам · можно отключить в любой момент',
+    kb:['📊 Дайджест','⚑ Просрочки','🆕 Лиды','📄 КП','🧾 Мои задачи','⚙️ Настройки'],
+    msgs:[
+      {w:'in', t:'09:00', h:'Доброе утро, Андрей 👋<span class="line"></span><b>📊 Сводка на 09:00</b><span class="line"></span>• Новых лидов: 34 (вчера 41)<span class="line"></span>• Просрочено задач: 11<span class="line"></span>• Под риском: 812 000 ₽'},
+      {w:'in', t:'09:01', h:'🔴 <b>Горит 3 дня</b><span class="line"></span>КП №2026-1184 · «ТрансЛогистик» · 340 000 ₽<span class="line"></span>Ответственный: И. Смирнов<span class="line"></span>Клиент ответил и ждёт.',
+       ik:[{id:'open',label:'Открыть сделку'},{id:'remind',label:'Напомнить Смирнову'}]},
+      {w:'in', t:'09:01', doc:{fn:'Дайджест_06-12.pdf', fs:'128 КБ · PDF'}, h:''},
+      {w:'out', t:'09:12', h:'Напомни Смирнову и перекинь 12 лидов с Орловой на Кравца'},
+      {w:'in', t:'09:12', h:'✅ Готово:<span class="line"></span>1. Напоминание ушло Смирнову. Если не закроет за 24 ч — уйдёт РОПу.<span class="line"></span>2. 12 лидов переназначены на А. Кравца, задачи на сегодня до 18:00.<span class="line"></span>3. В сделку добавлен комментарий с причиной переноса.'},
+      {w:'in', t:'09:20', fwd:'Переслано от РОП А. Петров', h:'Смирнов на больничном до 09.12, сделки передайте Кравецу, кроме СеверТранса.'},
+      {w:'in', t:'09:20', h:'Что сделать дальше? Выберите кнопку ниже 👇'}
+    ]
+  },
+  rop:{
+    name:'РОП · Продажи', sub:'5 участников · группа', av:'РП', g:'g2',
+    day:'6 декабря 2026', svc:'',
+    kb:null,
+    msgs:[
+      {w:'in', t:'09:21', au:'А. Петров', h:'Коллеги, «Скаут» дал 12 лидов по перевозчикам. Разбираем сегодня, не откладываем.'},
+      {w:'in', t:'09:24', au:'Д. Орлова', h:'Беру 6 по СПб — у меня как раз окно после обеда.'},
+      {w:'in', t:'09:26', au:'А. Кравец', h:'Мне 4 по ЛО. Но у меня два КП горят, к 14:00 не успею.'},
+      {w:'out', t:'09:29', h:'Кравец, КП закрываешь до 12:30. Лиды по ЛО берёт Орлова. Петров, поправь в CRM, пожалуйста.'},
+      {w:'in', t:'09:33', au:'А. Петров', h:'Сделал, задачи перекинул. У Орловой +4 сделки в воронке.'},
+      {w:'in', t:'09:41', au:'Д. Орлова', h:'Приняла, начинаю с «ПетроТрак» — они прайс скачали.'}
+    ]
+  },
+  smirnov:{
+    name:'И. Смирнов', sub:'менеджер · был(а) в 09:35', av:'ИС', g:'g3',
+    day:'6 декабря 2026', svc:'',
+    kb:null,
+    msgs:[
+      {w:'out', t:'09:05', h:'Иван, КП на «ТрансЛогистик» ушло? Клиент ждёт с пятницы.'},
+      {w:'in', t:'09:08', h:'сейчас доделываю, пришлю до обеда'},
+      {w:'out', t:'09:09', h:'Ок. Но если до 13:00 не будет — клиент уйдёт к конкуренту, я предупредил.'},
+      {w:'in', t:'09:12', h:'понял, до 12:30'}
+    ]
+  },
+  scout:{
+    name:'Агент Скаут', sub:'бот · сбор базы', av:'СК', g:'g4',
+    day:'6 декабря 2026', svc:'Ночной прогон завершён · 483 компании проверено',
+    kb:['🆕 Лиды','📊 Дайджест','📄 КП','⚙️ Настройки'],
+    msgs:[
+      {w:'in', t:'09:14', h:'За ночь собрано <b>34 компании</b> в СПб и ЛО с парком ≥ 20 ТС.'},
+      {w:'in', t:'09:14', h:'• 18 с контактом ЛПР<span class="line"></span>• 9 с баллом ≥ 70<span class="line"></span>• 16 отсеяно: недействующие и дубли'},
+      {w:'in', t:'09:15', h:'Показать горячих или сразу передать менеджерам?',
+       ik:[{id:'show',label:'Показать 9 горячих'},{id:'give',label:'Передать менеджерам'}]}
+    ]
+  },
+  kravets:{
+    name:'А. Кравец', sub:'менеджер · был(а) недавно', av:'АК', g:'g5',
+    day:'5 декабря 2026', svc:'',
+    kb:null,
+    msgs:[
+      {w:'in', t:'17:40', h:'скинул прайс клиенту, ждут счёт до пятницы'},
+      {w:'out', t:'17:44', h:'Счёт на 212 000 готовлю. И проверь: они спрашивали аналог Schmitz — посчитай вариант с ним.'},
+      {w:'in', t:'17:46', h:'ок. Второй вариант сделаю с корзиной, разница будет заметная'}
+    ]
+  }
+};
+var curChat = 'sla';
+
+var replies = {
+  '📊 Дайджест':'📊 За сегодня: 34 лида, 11 просрочек, 812 000 ₽ под риском.<span class="line"></span>Полный отчёт с графиками — в дашборде Битрикс24.',
+  '⚑ Просрочки':'⚑ 11 задач. Топ-3:<span class="line"></span>1. Смирнов · +3 дня · КП 340 000 ₽<span class="line"></span>2. Кравец · +1 день · согласование 212 000 ₽<span class="line"></span>3. Орлова · +5 дней · 12 лидов без касания',
+  '🆕 Лиды':'🆕 «Скаут» принёс 34 компании.<span class="line"></span>18 уже с контактом ЛПР, у 9 балл ≥ 70.<span class="line"></span>Передать менеджерам сейчас?',
+  '📄 КП':'📄 КП №2026-1184 готов: 2 бака под заказ + 2 из наличия, 340 000 ₽.<span class="line"></span>Хотите вариант дешевле на 8% — скажите «сделай дешевле».',
+  '🧾 Мои задачи':'🧾 На сегодня 6 задач, 2 просрочены.<span class="line"></span>Самая дорогая — согласование КП «ТрансЛогистик» (340 000 ₽).',
+  '⚙️ Настройки':'⚙️ Что настраивается: порог балла, сроки реакции, каналы касаний, стоп-лист компаний, часы отправки.'
+};
+var ikAnswers = {
+  open:'Открываю сделку #1184 в Битрикс24 — она появится в новой вкладке портала.',
+  remind:'🔔 Напоминание ушло И. Смирнову в Telegram и в задачи портала. Через 24 часа без реакции автоматически уйдёт РОПу.',
+  show:'Показываю 9 горячих лидов — открыл список в CRM, отсортирован по баллу. Первые три: ТрансЛогистик, СеверТранс, БалтПетрол.',
+  give:'Готово: 9 лидов распределены по менеджерам с учётом загрузки. Уведомления им отправлены, задачи на сегодня созданы.'
+};
+
+function nowTime(){ return '09:52'; }
+function tgScroll(){ var m = document.getElementById('tgMsgs'); if(m) m.scrollTop = m.scrollHeight; }
+
+function renderChat(id){
+  var c = TG[id]; if(!c) return;
+  curChat = id;
+  document.getElementById('tgHeadName').textContent = c.name;
+  document.getElementById('tgHeadSub').textContent = c.sub;
+  var av = document.getElementById('tgHeadAv');
+  av.className = 'tg-av ' + c.g;
+  av.textContent = c.av;
+
+  var h = '<div class="tg-day">' + c.day + '</div>';
+  if(c.svc) h += '<div class="tg-svc">' + c.svc + '</div>';
+  c.msgs.forEach(function(m){
+    h += '<div class="tg-b' + (m.w === 'out' ? ' out' : '') + '">';
+    if(m.au) h += '<div class="au">' + m.au + '</div>';
+    if(m.fwd) h += '<div class="fwd">' + m.fwd + '</div>';
+    if(m.doc) h += '<div class="tg-doc"><div class="fi">📄</div><div><div class="fn">' + m.doc.fn + '</div><div class="fs">' + m.doc.fs + '</div></div></div>';
+    if(m.h) h += m.h;
+    h += '<span class="tm">' + m.t + (m.w === 'out' ? '<span class="ck">✓✓</span>' : '') + '</span>';
+    if(m.ik){
+      h += '<div class="tg-ik">';
+      m.ik.forEach(function(b){ h += '<button data-ik="' + b.id + '">' + b.label + '</button>'; });
+      h += '</div>';
+    }
+    h += '</div>';
+  });
+  document.getElementById('tgMsgs').innerHTML = h;
+
+  var kb = document.getElementById('tgKb');
+  if(c.kb && c.kb.length){
+    kb.style.display = '';
+    var g = '<div class="grid2">';
+    c.kb.forEach(function(l){ g += '<button class="kb" data-txt="' + l + '">' + l + '</button>'; });
+    g += '</div>';
+    document.getElementById('tgKbGrid').innerHTML = g;
+  } else {
+    kb.style.display = 'none';
+  }
+  bindChat();
+  tgScroll();
+}
+
+function addMsg(html, out){
+  var m = document.getElementById('tgMsgs');
+  var d = document.createElement('div');
+  d.className = 'tg-b' + (out ? ' out' : '');
+  d.innerHTML = html + '<span class="tm">' + nowTime() + (out ? '<span class="ck">✓✓</span>' : '') + '</span>';
+  m.appendChild(d); tgScroll();
+}
+function typing(cb){
+  var m = document.getElementById('tgMsgs');
+  var t = document.createElement('div');
+  t.className = 'tg-typing';
+  t.innerHTML = '<i></i><i></i><i></i>';
+  m.appendChild(t); tgScroll();
+  setTimeout(function(){ t.remove(); cb(); }, 900);
+}
+function bindChat(){
+  document.querySelectorAll('#tgKbGrid .kb').forEach(function(b){
+    b.addEventListener('click', function(){
+      var txt = b.getAttribute('data-txt');
+      addMsg(txt, true);
+      typing(function(){ addMsg(replies[txt] || 'Принято. Уточните, что сделать: дайджест, просрочки, лиды или КП.'); });
+    });
+  });
+  document.querySelectorAll('.tg-ik button').forEach(function(b){
+    b.addEventListener('click', function(){
+      addMsg(b.textContent, true);
+      typing(function(){ addMsg(ikAnswers[b.getAttribute('data-ik')] || 'Готово.'); });
+    });
+  });
+}
+
+document.querySelectorAll('#tgList .tg-item').forEach(function(it){
+  it.addEventListener('click', function(){
+    document.querySelectorAll('#tgList .tg-item').forEach(function(x){ x.classList.remove('on'); });
+    it.classList.add('on');
+    var u = it.querySelector('.tg-unread'); if(u) u.remove();
+    renderChat(it.getAttribute('data-chat'));
+  });
+});
+
+document.getElementById('tgTheme').addEventListener('click', function(){
+  var app = document.getElementById('tgApp');
+  app.classList.toggle('dark');
+  this.textContent = app.classList.contains('dark') ? '☀️ Светлая тема' : '🌙 Ночная тема';
+});
+document.getElementById('tgReset').addEventListener('click', function(){
+  renderChat(curChat);
+  document.querySelectorAll('#tgList .tg-item').forEach(function(x){ x.classList.remove('on'); });
+  document.querySelector('#tgList .tg-item').classList.add('on');
+  renderChat('sla');
+});
+
+renderChat('sla');
+</script>
+</body>
+</html>
