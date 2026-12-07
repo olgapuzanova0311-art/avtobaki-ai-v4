@@ -140,6 +140,7 @@ body.annot .kpi{padding-top:10px}
 .i3{background:linear-gradient(135deg,#12b76a,#4ade80)}
 .i4{background:linear-gradient(135deg,#f79009,#fbbf24)}
 .i5{background:linear-gradient(135deg,#f04438,#f87171)}
+.i6{background:linear-gradient(135deg,#0ea5a4,#5eead4)}
 .ahead h4{margin:0;font-size:14px;font-weight:750;letter-spacing:-.2px}
 .ahead .role{font-size:14px;color:var(--mut);margin-top:1px}
 .st{font-size:14px;font-weight:700;padding:3px 8px;border-radius:20px;margin-left:auto;white-space:nowrap}
@@ -253,6 +254,7 @@ body.annot .kpi{padding-top:10px}
 .tg-av.g3{background:linear-gradient(135deg,#12b76a,#0b8a52)}
 .tg-av.g4{background:linear-gradient(135deg,#f79009,#c25f00)}
 .tg-av.g5{background:linear-gradient(135deg,#f04438,#b32318)}
+.tg-av.g6{background:linear-gradient(135deg,#0ea5a4,#0b7d7c)}
 .tg-av .bot{position:absolute;right:-2px;bottom:-2px;width:17px;height:17px;border-radius:50%;background:var(--tg-panel);color:var(--tg-accent);display:grid;place-items:center;font-size:9px;border:2px solid var(--tg-panel)}
 .tg-item.on .tg-av .bot{border-color:var(--tg-accent);background:var(--tg-accent);color:#fff}
 .tg-mid{flex:1;min-width:0}
@@ -479,6 +481,23 @@ td,th{padding:12px 14px}
   .hstep,.lbox,.esc .stp{min-width:0;flex-basis:100%}
 }
 
+
+/* Контроль звонков */
+.call-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mut);margin-top:12px}
+.call-meta b{color:var(--ink)}
+.calls-table td{vertical-align:top;font-size:14px;line-height:1.45;min-width:150px}
+.calls-table td:first-child{min-width:96px}
+.calls-table .said{color:#077a4a}
+.calls-table .could{color:#123fae}
+.pain-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f1f5fb;font-size:15px}
+.pain-row:last-child{border-bottom:none}
+.pain-row b{white-space:nowrap}
+.day-sum p{margin:0 0 10px;font-size:15px;line-height:1.6;color:#3b4a63}
+.day-sum p:last-child{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.flow span.st2{background:#f1f5fb;border-radius:9px;padding:7px 11px;font-weight:600;color:#3b4a63}
+.flow i{font-style:normal;color:var(--mut2)}
+@media(max-width:760px){.calls-table td{min-width:180px}}
 </style>
 </head>
 <body>
@@ -500,6 +519,7 @@ td,th{padding:12px 14px}
       <a href="#p-leads" data-page="leads"><span class="ico">◈</span> Лиды</a>
       <a href="#p-deal" data-page="deal"><span class="ico">◫</span> Сделка и ИИ</a>
       <a href="#p-alerts" data-page="alerts"><span class="ico">⚑</span> Просроченные задачи <span class="pill">11</span></a>
+      <a href="#p-calls" data-page="calls"><span class="ico">☎</span> Контроль звонков</a>
       <a href="#p-tg" data-page="tg"><span class="ico">✈</span> Telegram-бот</a>
     </nav>
 
@@ -713,7 +733,7 @@ td,th{padding:12px 14px}
       <section class="page" id="p-agents">
         <div class="notice">
           <div class="ic">✦</div>
-          <p><b>Пять узких агентов вместо одного «умного».</b> Каждый отвечает за свой участок и пишет результат прямо в Битрикс24. Любое действие видно в таймлайне и откатывается одной кнопкой — это главный аргумент для менеджеров, которые боятся, что «робот наделает дел».</p>
+          <p><b>Шесть узких агентов вместо одного «умного».</b> Три ищут и греют клиентов, один помогает продавать, один следит, чтобы из Битрикс24 не выпадали задачи, и ещё один слушает звонки менеджеров. Каждый отвечает за свой участок и пишет результат прямо в Битрикс24. Любое действие видно в таймлайне и откатывается одной кнопкой — это главный аргумент для менеджеров, которые боятся, что «робот наделает дел».</p>
         </div>
 
         <div class="grid g3">
@@ -724,9 +744,9 @@ td,th{padding:12px 14px}
               <div class="mrow"><span>Валидных, попало в CRM</span><b>412 (85%)</b></div>
               <div class="mrow"><span>Отсеяно дублей / закрытых</span><b>71</b></div>
               <ul class="ul">
-                <li>Ищет перевозчиков, автопарки, сервисы, дилеров прицепов: регион, ОКВЭД, парк ≥ 20 ТС</li>
-                <li>Источники: Контур.Компас / СБИС (по API), 2ГИС, сайты, отраслевые каталоги</li>
-                <li>Проверяет по ИНН: компания действует, выручка, арбитраж, лизинг техники</li>
+                <li>Каждый день просматривает до 500 компаний, которые прямо или косвенно похожи на вашего клиента</li>
+                <li>Источники: карты (Яндекс, 2ГИС), сайты, выставки, отраслевые каталоги, базы Контура и СБИС</li>
+                <li>Базовый фильтр по портрету: ОКВЭД, парк ≥ 20 ТС, работа с лизингом, минимальная выручка</li>
               </ul>
             </div>
             <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">Запустить сбор</button><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Фильтры ICP</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
@@ -741,37 +761,38 @@ td,th{padding:12px 14px}
               <ul class="ul">
                 <li>Достаёт ИНН, парк, марки и годы техники, историю закупок, контакт снабженца</li>
                 <li>Считает балл по формуле с открытыми весами — менеджер видит, из чего он сложился</li>
-                <li>Пишет в карточку «боль» клиента: износ баков, ремонт радиаторов, паллетные ящики</li>
+                <li>Ставит каждой компании балл от 0 до 100: насколько она нам подходит</li>
+                <li>Пишет портрет: какая у компании боль, что ей нужно и что предложить</li>
               </ul>
             </div>
             <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">Правила скора</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
           </div>
 
           <div class="card agent">
-            <div class="ahead"><div class="aico i3">✉</div><div><h4>SDR-агент</h4><div class="role">аутрич: почта и Telegram</div></div><span class="st run">работает</span></div>
+            <div class="ahead"><div class="aico i3">✉</div><div><h4>SDR-агент</h4><div class="role">первое касание: письмо, мессенджер, звонок</div></div><span class="st run">работает</span></div>
             <div class="abody">
               <div class="mrow"><span>Касаний за месяц</span><b>1 860</b></div>
               <div class="mrow"><span>Открыли письмо</span><b>54%</b></div>
               <div class="mrow"><span>Ответили / из них горячих</span><b>127 / 48</b></div>
               <ul class="ul">
-                <li>Пишет персонально: марка парка, модель бака, объём, аналог Schmitz, сроки</li>
-                <li>Цепочка 4 касания: письмо → Telegram → задача на звонок → пауза на 30 дней</li>
-                <li>Сам отвечает на «пришлите прайс» и передаёт горячий диалог человеку</li>
+                <li>Находит контакты на сайтах, в соцсетях, карточках компаний, в Rusprofile и СБИС</li>
+                <li>Пишет текст под конкретную компанию: для письма, для мессенджера и скрипт для звонка</li>
+                <li>Звонит сам голосовым роботом или ставит задачу менеджеру, ответивших передаёт продавцу</li>
               </ul>
             </div>
             <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">Сценарии</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
           </div>
 
           <div class="card agent">
-            <div class="ahead"><div class="aico i4">◫</div><div><h4>Продавец</h4><div class="role">подбор и КП</div></div><span class="st run">работает</span></div>
+            <div class="ahead"><div class="aico i4">◫</div><div><h4>Продавец</h4><div class="role">помощник менеджера: КП, счёт</div></div><span class="st run">работает</span></div>
             <div class="abody">
               <div class="mrow"><span>КП сформировано</span><b>46</b></div>
               <div class="mrow"><span>Подбор по VIN / артикулу</span><b>318 запросов</b></div>
               <div class="mrow"><span>КП → оплата</span><b>21 из 41 (51%)</b></div>
               <ul class="ul">
-                <li>Ищет по каталогу, прайсам и техдокам: подбирает бак, радиатор, турбину под марку и год</li>
-                <li>Собирает КП в PDF за 40 секунд, считает доставку, добавляет вариант «из наличия»</li>
-                <li>Готовит ответы на «дорого / у нас свой поставщик» из базы закрытых сделок</li>
+                <li>Два варианта: голосовой робот сам выявляет потребность, или продаёт живой менеджер, а агент ему помогает</li>
+                <li>За минуту собирает КП, расчёт, счёт и документы, подбирает бак или радиатор под марку и год</li>
+                <li>Готовит ответы на «дорого / у нас свой поставщик». Цепочку работы с клиентом согласуем на старте</li>
               </ul>
             </div>
             <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">База знаний</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
@@ -784,12 +805,27 @@ td,th{padding:12px 14px}
               <div class="mrow"><span>Закрыто после напоминания</span><b>127 (92%)</b></div>
               <div class="mrow"><span>Осталось открытых</span><b>11</b></div>
               <ul class="ul">
-                <li>Каждые 15 минут сверяет задачи, дела, стадии и срок первого касания</li>
-                <li>Напоминает исполнителю, через 24 ч — РОПу, через 48 ч — директору</li>
-                <li>Утренний дайджест в Telegram: что горит, кто тормозит, где деньги</li>
+                <li>Выгружает из Битрикс24 просроченные и горящие задачи, напоминает, через 24 ч пишет РОПу</li>
+                <li>В Telegram задачу можно сразу закрыть кнопкой: «Выполнено», «Взять в работу», «Перенести»</li>
+                <li>Дайджест за день: ключевые цифры, новые лиды, сколько передано менеджерам, мои задачи</li>
               </ul>
             </div>
             <div class="afoot"><button class="btn sm pri" disabled title="Действие доступно при подключении к CRM">Правила SLA</button><button class="btn sm ghost" disabled title="Действие доступно при подключении к CRM">Лог</button></div>
+          </div>
+
+          <div class="card agent">
+            <div class="ahead"><div class="aico i6">☎</div><div><h4>Контроль звонков</h4><div class="role">разбор разговоров менеджеров</div></div><span class="st run">работает</span></div>
+            <div class="abody">
+              <div class="mrow"><span>Звонков разобрано за месяц</span><b>1 060</b></div>
+              <div class="mrow"><span>Возражений собрано</span><b>186</b></div>
+              <div class="mrow"><span>Отчётов в Telegram</span><b>22</b></div>
+              <ul class="ul">
+                <li>Слушает звонки из телефонии: сколько было, сколько отвечено, сколько длились разговоры</li>
+                <li>По каждому разговору: клиент, возражение, что ответил менеджер, что можно было сказать, следующий шаг</li>
+                <li>Каждый вечер отчёт в Telegram собственнику и РОПу, раз в 2 недели сводка болей для настройки голосового робота</li>
+              </ul>
+            </div>
+            <div class="afoot"><button class="btn sm pri" data-open-page="calls">Отчёт за день</button><button class="btn sm" data-open-page="tg">Пример в Telegram</button></div>
           </div>
 
           <div class="card agent" style="border-style:dashed;background:#fbfcff">
@@ -809,11 +845,12 @@ td,th{padding:12px 14px}
             <div class="log">
               <div class="row"><span class="t">09:14</span><span class="who" style="color:#1a5cff">Скаут</span><span class="tx">Найдено 34 компании в СПб и ЛО с парком ≥ 20 ТС, ОКВЭД 49.41 → создано 18 лидов (16 отсеяно: недействующие и дубли)</span></div>
               <div class="row"><span class="t">09:16</span><span class="who" style="color:#7a5cff">Обогатитель</span><span class="tx">ООО «ТрансЛогистик» (ИНН 7811234567): парк 64 ТС — Volvo FH 12 (31), Scania R440 (22). Найден нач. отдела снабжения. Скор 87/100</span></div>
-              <div class="row"><span class="t">09:16</span><span class="who" style="color:#12b76a">SDR</span><span class="tx">Отправлено письмо №1 → <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="11627f7073516563707f627d7e7678626578723f6364">[email&#160;protected]</a>. Тема: «Баки 700 л под ваш парк Volvo FH — срок 12 дней»</span></div>
+              <div class="row"><span class="t">09:16</span><span class="who" style="color:#12b76a">SDR</span><span class="tx">Отправлено письмо №1 → snab@translogistic.ru. Тема: «Баки 700 л под ваш парк Volvo FH — срок 12 дней»</span></div>
               <div class="row"><span class="t">09:41</span><span class="who" style="color:#12b76a">SDR</span><span class="tx">Прочитано. Ответ: «Нужны 4 бака, 3 уже текут. Цена и срок?» → лид квалифицирован, стадия «Готов к КП»</span></div>
               <div class="row"><span class="t">09:42</span><span class="who" style="color:#f79009">Продавец</span><span class="tx">Подобрано: бак алюминиевый 700×640×600, аналог OEM 21716466. КП №2026-1184 на 340 000 ₽ (2 из наличия + 2 под заказ, доставка)</span></div>
               <div class="row"><span class="t">09:43</span><span class="who" style="color:#f04438">Контролёр</span><span class="tx">Создана задача И. Смирнову «Согласовать КП», дедлайн 13:00. Просрочка 3 ч → напоминание, 24 ч → РОП</span></div>
               <div class="row"><span class="t">09:47</span><span class="who" style="color:#f04438">Контролёр</span><span class="tx">⚠ 11 просроченных задач по сделкам на 812 000 ₽ → дайджест в Telegram РОПу А. Петрову</span></div>
+              <div class="row"><span class="t">19:00</span><span class="who" style="color:#0ea5a4">Звонки</span><span class="tx">Разобрано 49 звонков, 11 диалогов дольше минуты. Главное возражение дня: «дорого, у нас свой поставщик». Отчёт ушёл в Telegram собственнику и РОПу</span></div>
             </div>
           </div>
         </div>
@@ -848,7 +885,7 @@ td,th{padding:12px 14px}
                 <tr>
                   <td><div class="b">ООО «ТрансЛогистик»</div><div class="small">ИНН 7811234567 · СПб</div></td>
                   <td>Грузоперевозки</td><td class="mono">64 ТС</td>
-                  <td>Снабжение<br><span class="small"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4d3e232c2f0d393f2c233e21222a243e39242e633f38">[email&#160;protected]</a></span></td>
+                  <td>Снабжение<br><span class="small">snab@translogistic.ru</span></td>
                   <td><div class="score s-hi"><div class="track"><i style="width:87%"></i></div><b>87</b></div></td>
                   <td><span class="badge b-green">Ответил</span></td><td><span class="badge b-violet">КП отправлено</span></td>
                   <td><button class="btn sm pri" data-open-page="deal">Открыть пример сделки</button></td>
@@ -872,7 +909,7 @@ td,th{padding:12px 14px}
                 <tr>
                   <td><div class="b">ООО «СЗ Прицеп Сервис»</div><div class="small">ИНН 7806445566 · СПб</div></td>
                   <td>Дилер прицепов</td><td class="mono">—</td>
-                  <td>Коммерческий<br><span class="small"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7f1451100b1b1a133f0c050f0c510d0a">[email&#160;protected]</a></span></td>
+                  <td>Коммерческий<br><span class="small">k.otdel@szps.ru</span></td>
                   <td><div class="score s-mid"><div class="track"><i style="width:68%"></i></div><b>68</b></div></td>
                   <td><span class="badge b-green">Ответил</span></td><td><span class="badge b-amber">Согласование цены</span></td>
                   <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
@@ -888,7 +925,7 @@ td,th{padding:12px 14px}
                 <tr>
                   <td><div class="b">АО «АгроТрейд СЗ»</div><div class="small">ИНН 4712345678 · ЛО</div></td>
                   <td>Агрохолдинг</td><td class="mono">91 ТС</td>
-                  <td>Отдел закупок<br><span class="small"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4e342f253b3e0e2f293c21633a3c2f2a2b603c3b">[email&#160;protected]</a></span></td>
+                  <td>Отдел закупок<br><span class="small">zakup@agro-trade.ru</span></td>
                   <td><div class="score s-hi"><div class="track"><i style="width:74%"></i></div><b>74</b></div></td>
                   <td><span class="badge b-amber">Сезон закупки</span></td><td><span class="badge b-grey">Не касались</span></td>
                   <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
@@ -904,7 +941,7 @@ td,th{padding:12px 14px}
                 <tr>
                   <td><div class="b">ООО «ПетроТрак»</div><div class="small">ИНН 7803556677 · СПб</div></td>
                   <td>Грузоперевозки</td><td class="mono">112 ТС</td>
-                  <td>Снабжение<br><span class="small"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ee87808881ae9e8b9a9c819a9c8f85c09c9b">[email&#160;protected]</a></span></td>
+                  <td>Снабжение<br><span class="small">info@petrotrak.ru</span></td>
                   <td><div class="score s-mid"><div class="track"><i style="width:66%"></i></div><b>66</b></div></td>
                   <td><span class="badge b-blue">Скачал прайс</span></td><td><span class="badge b-violet">КП отправлено</span></td>
                   <td><button class="btn sm" disabled title="Действие доступно при подключении к CRM">Открыть</button></td>
@@ -942,7 +979,7 @@ td,th{padding:12px 14px}
             </div>
             <div class="card-b">
               <div class="frow"><span class="k">Контакт</span><span class="v">Сергей Морозов · нач. снабжения</span><span class="badge b-green" style="margin-left:auto">ЛПР</span></div>
-              <div class="frow"><span class="k">Телефон / e-mail</span><span class="v">+7 921 555-21-08 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e99a87888ba99d9b88879a85868e809a9d808ac79b9c">[email&#160;protected]</a></span></div>
+              <div class="frow"><span class="k">Телефон / e-mail</span><span class="v">+7 921 555-21-08 · snab@translogistic.ru</span></div>
               <div class="frow"><span class="k">Парк</span><span class="v">64 ТС · Volvo FH 12 (31), Scania R440 (22), прочие (11)</span></div>
               <div class="frow"><span class="k">Потребность</span><span class="v">4 бака 700 л, 3 текут, замена до конца месяца</span></div>
               <div class="frow"><span class="k">Состав КП</span><span class="v">2 бака под заказ × 96 000 ₽ + 2 из наличия × 74 000 ₽</span></div>
@@ -1041,11 +1078,145 @@ td,th{padding:12px 14px}
         </div>
       </section>
 
+      <!-- ============ CALLS ============ -->
+      <section class="page" id="p-calls">
+        <div class="notice">
+          <div class="ic">☎</div>
+          <p><b>Агент слушает каждый звонок менеджера.</b> Вечером собственник и РОП получают короткий итог в Telegram: сколько звонили, о чём говорили, где клиент возражал и кому написать завтра. А через две недели из этих разговоров собирается список болей и возражений, на котором мы настраиваем голосового робота.</p>
+        </div>
+
+        <div class="grid g4">
+          <div class="card kpi">
+            <div class="ex"><em>1</em><b>Объём.</b> Сколько звонков сделал отдел за день. Мало звонков = мало сделок через неделю, это видно раньше, чем в выручке.</div>
+            <div class="lab">Всего звонков за день</div>
+            <div class="val">49</div>
+            <div class="delta">отвечено 36 (73%)</div>
+          </div>
+          <div class="card kpi">
+            <div class="ex"><em>2</em><b>Живые разговоры.</b> Звонок на 20 секунд это недозвон или «перезвоните». Считаем только диалоги, где реально поговорили.</div>
+            <div class="lab">Диалогов от 1 минуты</div>
+            <div class="val">11</div>
+            <div class="delta up">из них от 3 минут: 8</div>
+          </div>
+          <div class="card kpi">
+            <div class="ex"><em>3</em><b>Время в разговорах.</b> Если менеджер весь день «работал», а в разговорах 15 минут, вопрос не к клиентам.</div>
+            <div class="lab">Минут в разговорах</div>
+            <div class="val">52 <small>мин</small></div>
+            <div class="delta">первый звонок 10:12 · последний 18:47</div>
+          </div>
+          <div class="card kpi">
+            <div class="ex"><em>4</em><b>Результат дня.</b> Сколько разговоров закончились понятным следующим шагом: КП, счёт или дата созвона.</div>
+            <div class="lab">Договорились о шаге</div>
+            <div class="val">6 <small>из 11</small></div>
+            <div class="delta up">2 КП · 1 счёт · 3 созвона</div>
+          </div>
+        </div>
+
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card">
+            <div class="ex"><em>5</em><b>Итог дня текстом.</b> То, что РОП раньше собирал час, прослушивая записи. Здесь за минуту понятно, как прошёл день.</div>
+            <div class="card-h"><h3>Итог дня · Д. Орлова</h3><span class="tag">6 декабря 2026</span></div>
+            <div class="card-b day-sum">
+              <p>Из 11 разговоров 6 закончились следующим шагом: два КП, один счёт и три созвона. Отказ был один, у «ЛенТрансАвто» бюджет заморожен до марта.</p>
+              <p>Главное возражение дня: «дорого, у нас свой поставщик». Звучало 4 раза, в двух случаях менеджер не предложил сравнить с аналогом из наличия.</p>
+              <p>«СеверТранс» спросил про аналог Schmitz и не получил ответа: менеджер обещал уточнить и не поставил задачу. Агент поставил её сам.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ex"><em>6</em><b>Что делать завтра.</b> Кому написать и какая задача у менеджера. Попадает в Битрикс24 автоматически, РОПу ничего не нужно переносить руками.</div>
+            <div class="card-h"><h3>Кому написать завтра</h3><span class="tag">задачи уже в Битрикс24</span></div>
+            <div class="card-b">
+              <div class="pain-row"><span><b>«СеверТранс»</b>, А. Ильин<br><span class="small">прислать расчёт с аналогом Schmitz</span></span><span class="badge b-red">до 11:00</span></div>
+              <div class="pain-row"><span><b>«ПетроТрак»</b>, снабжение<br><span class="small">отправить КП на 2 бака 500 л</span></span><span class="badge b-amber">до 13:00</span></div>
+              <div class="pain-row"><span><b>ИП Кузнецов</b><br><span class="small">перезвонить, просил после 15:00</span></span><span class="badge b-blue">15:00</span></div>
+              <div class="call-meta"><span>Задача менеджеру: <b>на «дорого» сразу предлагать вариант из наличия</b></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec"><h2>Разбор каждого разговора</h2><div class="ln"></div><p>то, что раньше никто не слушал</p></div>
+
+        <div class="card">
+          <div class="ex"><em>7</em><b>Разбор разговора.</b> Не оценка менеджера, а подсказка: что сказал клиент, что ответили и что можно было сказать лучше. По этим строкам РОП проводит планёрку.</div>
+          <div class="card-h"><h3>Звонки за 6 декабря</h3><span class="tag">показано 4 из 11 диалогов</span></div>
+          <div style="overflow:auto">
+            <table class="calls-table">
+              <thead><tr><th>Время</th><th>Клиент и тип</th><th>Что произошло</th><th>Возражение</th><th>Что ответил менеджер</th><th>Что можно было сказать</th><th>Чем закончилось</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><b>10:12</b><div class="small">4:38 · ID 88213</div></td>
+                  <td><b>«СеверТранс»</b><div class="small">повторный · продажа</div></td>
+                  <td>Нужны 3 бака на Volvo FH, спросили цену аналога Schmitz</td>
+                  <td>«У Schmitz дешевле»</td>
+                  <td class="said">«Уточню и перезвоню»</td>
+                  <td class="could">«Посчитаю оба варианта сейчас, у нас 2 бака в наличии, отгрузим за 2 дня»</td>
+                  <td>Перезвон завтра<div class="small">задачу поставил агент</div></td>
+                </tr>
+                <tr>
+                  <td><b>11:40</b><div class="small">6:02 · ID 88247</div></td>
+                  <td><b>«ПетроТрак»</b><div class="small">первый звонок от SDR</div></td>
+                  <td>Ответили на письмо, 2 бака текут, парк 40 машин</td>
+                  <td>«У нас свой поставщик»</td>
+                  <td class="said">Спросил про сроки у текущего поставщика</td>
+                  <td class="could">Хороший ход. Можно ещё предложить пробную поставку на 1 бак</td>
+                  <td><span class="badge b-green">КП до 13:00</span></td>
+                </tr>
+                <tr>
+                  <td><b>14:25</b><div class="small">0:48 · ID 88301</div></td>
+                  <td><b>«ЛенТрансАвто»</b><div class="small">холодный</div></td>
+                  <td>Снабженец сразу сказал, что закупок нет</td>
+                  <td>«Бюджет заморожен до марта»</td>
+                  <td class="said">«Понял, до свидания»</td>
+                  <td class="could">«Можно я пришлю прайс и напомню в феврале, чтобы заложили в бюджет?»</td>
+                  <td><span class="badge b-grey">Отказ</span><div class="small">прогрев в феврале</div></td>
+                </tr>
+                <tr>
+                  <td><b>16:10</b><div class="small">3:15 · ID 88356</div></td>
+                  <td><b>ИП Кузнецов</b><div class="small">входящий с сайта</div></td>
+                  <td>Ищет радиатор на Scania R440, сравнивает цены</td>
+                  <td>«Дорого»</td>
+                  <td class="said">Предложил скидку 5% без согласования</td>
+                  <td class="could">Сначала показать вариант из наличия дешевле, скидку только через РОПа</td>
+                  <td>Перезвонить после 15:00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card">
+            <div class="ex"><em>8</em><b>Отчёт раз в 2 недели.</b> Из сотен разговоров видно, что на самом деле болит у клиентов. На этом настраиваем голосового робота и тексты SDR-агента.</div>
+            <div class="card-h"><h3>Боли и возражения за 2 недели</h3><span class="tag">412 разговоров</span></div>
+            <div class="card-b">
+              <div class="pain-row"><span>«Дорого, у нас свой поставщик»</span><b>38 раз</b></div>
+              <div class="pain-row"><span>Баки текут, нужно срочно, поставщик везёт месяц</span><b>27 раз</b></div>
+              <div class="pain-row"><span>Нужен аналог Schmitz или Krone дешевле оригинала</span><b>19 раз</b></div>
+              <div class="pain-row"><span>«Пришлите прайс, посмотрим»</span><b>17 раз</b></div>
+              <div class="pain-row"><span>Бюджет на закупки только с нового квартала</span><b>9 раз</b></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Как это превращается в голосового робота</h3></div>
+            <div class="card-b">
+              <div class="flow">
+                <span class="st2">Звонки менеджеров</span><i>→</i>
+                <span class="st2">Разбор каждого разговора</span><i>→</i>
+                <span class="st2">Боли и лучшие ответы за 2 недели</span><i>→</i>
+                <span class="st2">Скрипт голосового робота</span>
+              </div>
+              <p style="font-size:15px;color:#3b4a63;line-height:1.6;margin:14px 0 0">Сначала агент только слушает и подсказывает. Когда за 2–4 недели набирается база реальных разговоров, из неё собирается сценарий: какие вопросы задавать, как отвечать на «дорого» и когда передавать человеку. Робот звонит уже не по выдуманному скрипту, а по тому, что работает у ваших лучших менеджеров.</p>
+              <div class="call-meta"><span>Кто видит: <b>собственник и РОП</b></span><span>Когда: <b>каждый день в 19:00</b></span><span>Где: <b>Telegram и Битрикс24</b></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ TELEGRAM ============ -->
       <section class="page" id="p-tg">
         <div class="notice">
           <div class="ic">✈</div>
-          <p><b>Это рабочий прототип, а не картинка.</b> Все пять чатов слева открываются — у каждого свой диалог. В чате с ботом работает клавиатура: нажмите кнопку, он ответит. Есть светлая и ночная тема.</p>
+          <p><b>Это рабочий прототип, а не картинка.</b> Все шесть чатов слева открываются — у каждого свой диалог. В чате с ботом работает клавиатура: нажмите кнопку, он ответит. Есть светлая и ночная тема.</p>
         </div>
 
         <div class="tg-tools">
@@ -1067,6 +1238,11 @@ td,th{padding:12px 14px}
                   <div class="tg-av g1">АБ<span class="bot">✓</span></div>
                   <div class="tg-mid"><span class="tg-name">АвтоБаки · Контроль SLA</span><span class="tg-prev">🔴 3 дня: КП «ТрансЛогистик» · 340 000 ₽</span></div>
                   <div class="tg-right2"><span class="tg-time2">09:47</span><span class="tg-unread">2</span></div>
+                </div>
+                <div class="tg-item" data-chat="calls" title="Открыть чат">
+                  <div class="tg-av g6">ЗВ<span class="bot">✓</span></div>
+                  <div class="tg-mid"><span class="tg-name">АвтоБаки · Контроль звонков</span><span class="tg-prev">Звонки за 06.12: 49 звонков, 11 диалогов</span></div>
+                  <div class="tg-right2"><span class="tg-time2">19:00</span><span class="tg-unread">1</span></div>
                 </div>
                 <div class="tg-item" data-chat="rop" title="Открыть чат">
                   <div class="tg-av g2">РП</div>
@@ -1133,7 +1309,8 @@ td,th{padding:12px 14px}
             <div class="card" style="margin-top:14px">
               <div class="card-h"><h3>Что можно открыть</h3></div>
               <div class="card-b" style="font-size:15px;color:#3b4a63;line-height:1.6">
-                ● <b>Контроль SLA</b> — бот с дайджестом и кнопками<br>
+                ● <b>Контроль SLA</b> — бот с дайджестом и кнопками задач<br>
+                ● <b>Контроль звонков</b> — вечерний отчёт по звонкам менеджеров<br>
                 ● <b>РОП · Продажи</b> — групповой чат, распределение лидов<br>
                 ● <b>И. Смирнов</b> — личный диалог с менеджером<br>
                 ● <b>Агент Скаут</b> — отчёт о собранной базе<br>
@@ -1186,7 +1363,7 @@ td,th{padding:12px 14px}
               <div class="g-step"><div class="n">2</div><div><b>2 минуты — дашборд</b><p>Показываете только 3 цифры: 412 лидов, 5,1% в оплату, 11 просрочек. Остальное не трогаете — утонете в деталях.</p></div></div>
               <div class="g-step"><div class="n">3</div><div><b>1 минута — Telegram</b><p>Даёте человеку нажать кнопку и переключить чат. Это самый сильный момент показа: заказчик трогает руками.</p></div></div>
               <div class="g-step"><div class="n">4</div><div><b>1,5 минуты — карточка сделки</b><p>«Агент не в отдельном чате, он внутри CRM. Менеджер ничего не копирует».</p></div></div>
-              <div class="g-step"><div class="n">5</div><div><b>1 минута — этапы и деньги</b><p>3 недели до первого результата, от 780 тыс ₽. Не обещайте «всё сразу» — это читается как неопытность.</p></div></div>
+              <div class="g-step"><div class="n">5</div><div><b>1 минута — этапы и деньги</b><p>3 недели до первого результата, от 870 тыс ₽. Не обещайте «всё сразу» — это читается как неопытность.</p></div></div>
               <div class="g-step"><div class="n">6</div><div><b>Финал — вопрос</b><p>«С чего начнём: с контроля просрочек или со сбора базы? Оба варианта дают эффект за 2–3 недели».</p></div></div>
             </div>
           </div>
@@ -1222,12 +1399,12 @@ td,th{padding:12px 14px}
             <div class="gh"><div class="num">ЭКРАН 2</div><h4>ИИ-агенты</h4></div>
             <div class="gb">
               <span class="lb">Что это</span>
-              <p>Пять роботов, у каждого свой участок: найти, обогатить, написать, подобрать, проконтролировать. Видно, сколько каждый сделал и не сломался ли он.</p>
+              <p>Шесть роботов, у каждого свой участок: найти, обогатить, написать, помочь продать, проконтролировать задачи и звонки. Видно, сколько каждый сделал и не сломался ли он.</p>
               <span class="lb">Что делать</span>
               <p>Раз в неделю проверять метрики и лимиты. Нажимать «Лог», когда цифры просели. Настраивать веса и тексты касаний вместе с РОПом.</p>
               <span class="lb">Главная мысль</span>
               <p>Это не «один умный ассистент», а конвейер. Поэтому он предсказуем и чинится по частям.</p>
-              <div class="quote">«Пять сотрудников, которые не болеют и не уходят в отпуск. Каждый со своей зоной».</div>
+              <div class="quote">«Шесть сотрудников, которые не болеют и не уходят в отпуск. Каждый со своей зоной».</div>
             </div>
           </div>
 
@@ -1274,12 +1451,25 @@ td,th{padding:12px 14px}
             <div class="gh"><div class="num">ЭКРАН 6</div><h4>Telegram-бот</h4></div>
             <div class="gb">
               <span class="lb">Что это</span>
-              <p>Настоящий интерфейс мессенджера с пятью чатами: бот, групповой чат РОПа, личные диалоги. Утренний дайджест и кнопки действий.</p>
+              <p>Настоящий интерфейс мессенджера с шестью чатами: бот задач, бот звонков, групповой чат РОПа, личные диалоги. Утренний дайджест и кнопки действий.</p>
               <span class="lb">Что делать</span>
               <p>Руководитель утром читает 5 строк и жмёт 1–2 кнопки. Остальное время бот молчит и не спамит.</p>
               <span class="lb">Кому</span>
               <p>РОП и директор — дайджест. Менеджерам — только персональные напоминания.</p>
               <div class="quote">«Уведомление, которое реально прочитают — потому что оно там, где человек и так сидит».</div>
+            </div>
+          </div>
+
+          <div class="card gcard">
+            <div class="gh"><div class="num">ЭКРАН 7</div><h4>Контроль звонков</h4></div>
+            <div class="gb">
+              <span class="lb">Что это</span>
+              <p>Агент слушает звонки менеджеров и вечером присылает отчёт: сколько звонили, о чём говорили, какие были возражения и кому написать завтра.</p>
+              <span class="lb">Что делать</span>
+              <p>РОП читает итог дня и 2–3 строки разбора, на планёрке обсуждает «что можно было сказать». Раз в 2 недели смотрит сводку болей.</p>
+              <span class="lb">Зачем</span>
+              <p>Из реальных разговоров собирается скрипт для голосового робота, который потом звонит сам.</p>
+              <div class="quote">«Раньше звонки никто не слушал. Теперь каждый вечер понятно, где теряем клиентов».</div>
             </div>
           </div>
         </div>
@@ -1300,14 +1490,14 @@ td,th{padding:12px 14px}
                 <div class="lt">1 · Источники лидов</div>
                 <div class="pill-row">
                   <span class="kbd">Контур.Компас / СБИС (API)</span><span class="kbd">2ГИС</span><span class="kbd">сайт avto-baki.ru</span>
-                  <span class="kbd">почта sales@</span><span class="kbd">звонки 8-800</span><span class="kbd">Telegram</span><span class="kbd">отраслевые каталоги</span>
+                  <span class="kbd">почта sales@</span><span class="kbd">звонки 8-800 и записи телефонии</span><span class="kbd">выставки</span><span class="kbd">Telegram</span><span class="kbd">отраслевые каталоги</span>
                 </div>
               </div>
               <div class="arw">↓</div>
               <div class="lbox" style="border-color:rgba(122,92,255,.25);background:linear-gradient(120deg,#faf8ff,#f5f2ff)">
                 <div class="lt">2 · Слой ИИ-агентов (n8n · свой сервер)</div>
                 <div class="pill-row">
-                  <span class="kbd">Скаут</span><span class="kbd">Обогатитель</span><span class="kbd">SDR</span><span class="kbd">Продавец</span><span class="kbd">Контролёр</span>
+                  <span class="kbd">Скаут</span><span class="kbd">Обогатитель</span><span class="kbd">SDR</span><span class="kbd">Продавец</span><span class="kbd">Контролёр</span><span class="kbd">Контроль звонков</span>
                 </div>
                 <p style="margin-top:8px">LLM по API + поиск по каталогу, прайсам и техдокам. Каждый агент — отдельный воркфлоу со своими логами, лимитами и «стоп-краном».</p>
               </div>
@@ -1386,6 +1576,7 @@ td,th{padding:12px 14px}
                 <div class="it"><div class="wk">Этап 1 · 2 недели</div><h5>«Скаут» + «Обогатитель» + скоринг</h5><p>Первые 300–500 целевых компаний в CRM с ИНН, парком и контактами ЛПР. Настраиваем валидацию и дедупликацию.</p></div>
                 <div class="it"><div class="wk">Этап 2 · 2 недели</div><h5>«SDR» + «Контролёр» + Telegram-бот</h5><p>Сценарии касаний в почте и Telegram, ответы на типовые вопросы, передача горячих лидов. Параллельно — сроки и просрочки: самое дешёвое и самое заметное улучшение.</p></div>
                 <div class="it"><div class="wk">Этап 3 · 2 недели</div><h5>«Продавец»: поиск по каталогу, подбор, КП</h5><p>Загружаем каталог, прайсы, техдоки и историю сделок. Агент учится подбирать по марке и VIN и собирать КП в PDF.</p></div>
+                <div class="it"><div class="wk">Параллельно с этапом 2 · 1–2 недели</div><h5>«Контроль звонков»</h5><p>Подключаем записи телефонии, настраиваем разбор и вечерний отчёт в Telegram. Через 2–4 недели из разговоров собираем скрипт для голосового робота.</p></div>
                 <div class="it"><div class="wk">Этап 4 · 1–2 недели</div><h5>Дашборд и обучение команды</h5><p>BI-панель в Битрикс24, регламент работы с агентами, обучение менеджеров, метрики успеха на первый месяц.</p></div>
               </div>
             </div>
@@ -1399,10 +1590,11 @@ td,th{padding:12px 14px}
                 <div class="mrow"><span>Скаут + Обогатитель + скоринг</span><b>180–260 тыс ₽</b></div>
                 <div class="mrow"><span>SDR + Контролёр + Telegram-бот</span><b>200–300 тыс ₽</b></div>
                 <div class="mrow"><span>Продавец (подбор и КП)</span><b>220–320 тыс ₽</b></div>
+                <div class="mrow"><span>Контроль звонков + отчёт в Telegram</span><b>90–140 тыс ₽</b></div>
                 <div class="mrow"><span>Дашборд в Битрикс24</span><b>120–180 тыс ₽</b></div>
                 <div class="mrow" style="border:none"><span>Поддержка и доработки</span><b>40–70 тыс ₽ / мес</b></div>
                 <div class="price" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
-                  Итого запуск: <b>от 780 тыс до 1,15 млн ₽</b><br>
+                  Итого запуск: <b>от 870 тыс до 1,29 млн ₽</b><br>
                   <span class="small">Модель и данные: 15–35 тыс ₽ / мес при вашем объёме</span>
                 </div>
               </div>
@@ -1445,7 +1637,7 @@ td,th{padding:12px 14px}
           <div class="card">
             <div class="card-h"><h3>Что добавлено, чтобы было понятнее</h3></div>
             <div class="card-b">
-              <div class="rw"><div class="ic good">✓</div><div><b>Все пять чатов в Telegram работают</b><p>Были декорацией — открывался только центральный. Теперь у бота, группы РОПа и личных диалогов своё содержимое, а непрочитанные сбрасываются.</p></div></div>
+              <div class="rw"><div class="ic good">✓</div><div><b>Все чаты в Telegram работают</b><p>Были декорацией — открывался только центральный. Теперь у бота, группы РОПа и личных диалогов своё содержимое, а непрочитанные сбрасываются.</p></div></div>
               <div class="rw"><div class="ic good">✓</div><div><b>Пояснения включены по умолчанию</b><p>Синие плашки стоят прямо на блоках дашборда: зачем блок и что с ним делать. Кнопка в шапке убирает их для показа «как в жизни».</p></div></div>
               <div class="rw"><div class="ic good">✓</div><div><b>Блок «Как пользоваться: 2 минуты утром»</b><p>Порядок чтения и легенда цветов. Раньше это приходилось объяснять голосом.</p></div></div>
               <div class="rw"><div class="ic good">✓</div><div><b>Словарь на 12 терминов</b><p>SLA, CAC, ЛПР, скоринг, аутрич — на случай «а что это значит» на презентации.</p></div></div>
@@ -1487,15 +1679,16 @@ td,th{padding:12px 14px}
   </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 /* ---------- NAV ---------- */
 var titles = {
   dash:["Обзор продаж","Прототип для Битрикс24 · демоданные"],
-  agents:["ИИ-агенты","Пять агентов: поиск, обогащение, аутрич, продажи, контроль"],
+  agents:["ИИ-агенты","Шесть агентов: поиск, обогащение, первое касание, продажи, контроль задач и звонков"],
   leads:["Лиды и скоринг","Кого нашёл ИИ и почему это горячо"],
   deal:["Карточка сделки + ИИ-ассистент","Агент внутри обычной сделки Битрикс24"],
   alerts:["Просрочки и SLA","Правила, эскалация и уведомления"],
-  tg:["Telegram-бот","Пять чатов · интерактив · две темы"],
+  tg:["Telegram-бот","Шесть чатов · интерактив · две темы"],
+  calls:["Контроль звонков","Разбор звонков менеджеров и отчёт в Telegram"],
   guide:["Гид для презентации","Что это, что делать и что говорить"],
   arch:["Архитектура решения","Как всё связано и на чём собрано"],
   plan:["Этапы и стоимость","План запуска итерациями · демо-оценка"],
@@ -1580,6 +1773,7 @@ var feedData = [
   {i:'◈', bg:'rgba(122,92,255,.12)', c:'#5334cc', t:'«Обогатитель» дозаполнил 41 карточку: ИНН, парк, ЛПР', tm:'09:16 · сегодня'},
   {i:'⚑', bg:'rgba(240,68,56,.1)', c:'#b32318', t:'«Контролёр»: 11 просрочек на 812 000 ₽ → эскалация РОПу', tm:'09:47 · сегодня'},
   {i:'◫', bg:'rgba(247,144,9,.14)', c:'#a35c00', t:'«Продавец» сформировал 6 КП по подбору из каталога', tm:'10:02 · сегодня'},
+  {i:'☎', bg:'rgba(14,165,164,.12)', c:'#0b7d7c', t:'«Контроль звонков» разобрал вчерашние 49 звонков: 3 клиентам нужно написать сегодня', tm:'09:05 · сегодня'},
   {i:'✓', bg:'rgba(18,183,106,.12)', c:'#077a4a', t:'«БалтПетрол Транс» квалифицирован: заход на сайт + запрос прайса', tm:'10:15 · сегодня'}
 ];
 var fh = '';
@@ -1589,21 +1783,33 @@ feedData.forEach(function(f){
 });
 document.getElementById('feed').innerHTML = fh;
 
-/* ---------- TELEGRAM: пять живых чатов ---------- */
+/* ---------- TELEGRAM: шесть живых чатов ---------- */
 var TG = {
   sla:{
     name:'АвтоБаки · Контроль SLA', sub:'бот · подключён к Битрикс24', av:'АБ', g:'g1',
     day:'6 декабря 2026', svc:'Бот получил доступ к CRM и Задачам · можно отключить в любой момент',
-    kb:['📊 Дайджест','⚑ Просрочки','🆕 Лиды','📄 КП','🧾 Мои задачи','⚙️ Настройки'],
+    kb:['📊 Дайджест','⚑ Просрочки','🆕 Лиды','🧾 Мои задачи','📋 Весь список','⚙️ Настройки'],
     msgs:[
-      {w:'in', t:'09:00', h:'Доброе утро, Андрей 👋<span class="line"></span><b>📊 Сводка на 09:00</b><span class="line"></span>• Новых лидов: 34 (вчера 41)<span class="line"></span>• Просрочено задач: 11<span class="line"></span>• Под риском: 812 000 ₽'},
+      {w:'in', t:'09:00', h:'Доброе утро, Андрей 👋<span class="line"></span><b>📊 Сводка на 09:00</b><span class="line"></span>• Новых лидов: 34 (вчера 41)<span class="line"></span>• Передано менеджерам: 25, ждут распределения: 9<span class="line"></span>• Просрочено задач: 11<span class="line"></span>• Под риском: 812 000 ₽'},
       {w:'in', t:'09:01', h:'🔴 <b>Горит 3 дня</b><span class="line"></span>КП №2026-1184 · «ТрансЛогистик» · 340 000 ₽<span class="line"></span>Ответственный: И. Смирнов<span class="line"></span>Клиент ответил и ждёт.',
-       ik:[{id:'open',label:'Открыть сделку'},{id:'remind',label:'Напомнить Смирнову'}]},
+       ik:[{id:'done',label:'✅ Выполнено'},{id:'take',label:'Взять в работу'},{id:'move',label:'Перенести'},{id:'remind',label:'Напомнить Смирнову'}]},
       {w:'in', t:'09:01', doc:{fn:'Дайджест_06-12.pdf', fs:'128 КБ · PDF'}, h:''},
       {w:'out', t:'09:12', h:'Напомни Смирнову и перекинь 12 лидов с Орловой на Кравца'},
       {w:'in', t:'09:12', h:'✅ Готово:<span class="line"></span>1. Напоминание ушло Смирнову. Если не закроет за 24 ч — уйдёт РОПу.<span class="line"></span>2. 12 лидов переназначены на А. Кравца, задачи на сегодня до 18:00.<span class="line"></span>3. В сделку добавлен комментарий с причиной переноса.'},
       {w:'in', t:'09:20', fwd:'Переслано от РОП А. Петров', h:'Смирнов на больничном до 09.12, сделки передайте Кравецу, кроме СеверТранса.'},
       {w:'in', t:'09:20', h:'Что сделать дальше? Выберите кнопку ниже 👇'}
+    ]
+  },
+  calls:{
+    name:'АвтоБаки · Контроль звонков', sub:'бот · подключён к телефонии и Битрикс24', av:'ЗВ', g:'g6',
+    day:'6 декабря 2026', svc:'Агент разбирает звонки менеджеров · отчёт каждый день в 19:00',
+    kb:['📞 Итог дня','🗣 Возражения','✍️ Кому написать','📈 Отчёт за 2 недели'],
+    msgs:[
+      {w:'in', t:'19:00', h:'<b>📞 Звонки за 06.12 · вечерний отчёт</b><span class="line"></span>• Всего звонков: 49, отвечено 36<span class="line"></span>• Диалогов от 1 минуты: 11, от 3 минут: 8<span class="line"></span>• В разговорах: 52 минуты, с 10:12 до 18:47'},
+      {w:'in', t:'19:00', h:'<b>Итог дня:</b> из 11 разговоров 6 закончились шагом (2 КП, 1 счёт, 3 созвона), 1 отказ.<span class="line"></span>Главное возражение: «дорого, у нас свой поставщик» (4 раза). Дважды менеджер не предложил вариант из наличия.'},
+      {w:'in', t:'19:01', h:'<b>Кому написать завтра:</b><span class="line"></span>1. «СеверТранс» · расчёт с аналогом Schmitz до 11:00<span class="line"></span>2. «ПетроТрак» · КП на 2 бака до 13:00<span class="line"></span>3. ИП Кузнецов · перезвонить после 15:00',
+       ik:[{id:'tasks',label:'Поставить задачи в Битрикс24'},{id:'detail',label:'Разбор по каждому звонку'}]},
+      {w:'in', t:'19:01', doc:{fn:'Звонки_06-12.pdf', fs:'96 КБ · PDF'}, h:''}
     ]
   },
   rop:{
@@ -1658,11 +1864,21 @@ var replies = {
   '📊 Дайджест':'📊 За сегодня: 34 лида, 11 просрочек, 812 000 ₽ под риском.<span class="line"></span>Полный отчёт с графиками — в дашборде Битрикс24.',
   '⚑ Просрочки':'⚑ 11 задач. Топ-3:<span class="line"></span>1. Смирнов · +3 дня · КП 340 000 ₽<span class="line"></span>2. Кравец · +1 день · согласование 212 000 ₽<span class="line"></span>3. Орлова · +5 дней · 12 лидов без касания',
   '🆕 Лиды':'🆕 «Скаут» принёс 34 компании.<span class="line"></span>18 уже с контактом ЛПР, у 9 балл ≥ 70.<span class="line"></span>Передать менеджерам сейчас?',
+  '📋 Весь список':'📋 Все задачи на сегодня: 14<span class="line"></span>🔴 просрочено: 11 · 🟡 горит сегодня: 3<span class="line"></span>Открыть список в Битрикс24 или прислать по одной с кнопками?',
+  '📞 Итог дня':'📞 49 звонков, 11 живых диалогов, 52 минуты в разговорах. 6 разговоров закончились шагом: 2 КП, 1 счёт, 3 созвона.',
+  '🗣 Возражения':'🗣 Сегодня чаще всего:<span class="line"></span>1. «Дорого, у нас свой поставщик» · 4 раза<span class="line"></span>2. «Пришлите прайс, посмотрим» · 2 раза<span class="line"></span>3. «Бюджет заморожен» · 1 раз',
+  '✍️ Кому написать':'✍️ Завтра нужно написать трём клиентам: «СеверТранс», «ПетроТрак», ИП Кузнецов. Задачи уже стоят в Битрикс24 у Д. Орловой.',
+  '📈 Отчёт за 2 недели':'📈 За 2 недели разобрано 412 разговоров.<span class="line"></span>Топ боль: баки текут, а поставщик везёт месяц (27 раз).<span class="line"></span>По этим данным готов черновик скрипта для голосового робота.',
   '📄 КП':'📄 КП №2026-1184 готов: 2 бака под заказ + 2 из наличия, 340 000 ₽.<span class="line"></span>Хотите вариант дешевле на 8% — скажите «сделай дешевле».',
   '🧾 Мои задачи':'🧾 На сегодня 6 задач, 2 просрочены.<span class="line"></span>Самая дорогая — согласование КП «ТрансЛогистик» (340 000 ₽).',
   '⚙️ Настройки':'⚙️ Что настраивается: порог балла, сроки реакции, каналы касаний, стоп-лист компаний, часы отправки.'
 };
 var ikAnswers = {
+  done:'✅ Задача «Отправить КП «ТрансЛогистик»» закрыта в Битрикс24. Сделка переведена на стадию «КП отправлено».',
+  take:'👍 Задача взята в работу, срок обновлён на сегодня 13:00. Если не закроется, напомню в 12:30.',
+  move:'📅 На когда перенести? Сегодня 17:00 · Завтра 10:00 · Выбрать дату. Перенос с причиной попадёт в комментарий сделки.',
+  tasks:'✅ Три задачи поставлены Д. Орловой в Битрикс24 со сроками на завтра.',
+  detail:'Открываю разбор по каждому разговору: клиент, возражение, что ответил менеджер и что можно было сказать лучше.',
   open:'Открываю сделку #1184 в Битрикс24 — она появится в новой вкладке портала.',
   remind:'🔔 Напоминание ушло И. Смирнову в Telegram и в задачи портала. Через 24 часа без реакции автоматически уйдёт РОПу.',
   show:'Показываю 9 горячих лидов — открыл список в CRM, отсортирован по баллу. Первые три: ТрансЛогистик, СеверТранс, БалтПетрол.',
